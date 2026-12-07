@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZIMA Soft Glass UI · 组件实验室</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237cbee7'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='700' text-anchor='middle' fill='white' font-family='sans-serif'%3EZ%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./sg-tokens.css?v=1338" />
+  <link rel="stylesheet" href="./ui-lab.css?v=1338" />
+</head>
+<body class="lab-body">
+  <header class="lab-topbar">
+    <div class="lab-brand">
+      <span class="lab-brand-mark">Z</span>
+      ZIMA Soft Glass UI
+    </div>
+    <span class="lab-topbar-note">组件实验室 · 材质预览页（已接入正式首页，共用 sg-tokens.css）</span>
+  </header>
+
+  <main class="lab-wrap">
+    <section class="lab-hero">
+      <h1 class="lab-title">软玻璃设计体系<br /><em>Glassmorphism × Neumorphism</em></h1>
+      <p class="lab-sub">
+        磨砂玻璃与柔质浮雕的融合：低饱和蓝灰基底、ZIMA 品牌蓝、内凹结构与圆润倒角。
+        全部组件为真实可交互元素，材质参数收敛于 <code>--sg-*</code> 设计变量。
+      </p>
+    </section>
+
+    <!-- 01 设计变量 -->
+    <section class="lab-section" id="tokens">
+      <div class="lab-section-head">
+        <span class="lab-section-index">01</span>
+        <h2 class="lab-section-title">设计变量</h2>
+      </div>
+      <div class="sg-token-grid">
+        <div class="sg-token">
+          <div class="sg-token-swatch" style="background:#dfe4ec;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05)"></div>
+          <div class="sg-token-name">--sg-bg</div>
+          <div class="sg-token-value">#dfe4ec 蓝灰基底</div>
+        </div>
+        <div class="sg-token">
+          <div class="sg-token-swatch" style="background:#7cbee7"></div>
+          <div class="sg-token-name">--sg-blue</div>
+          <div class="sg-token-value">#7cbee7 品牌蓝</div>
+        </div>
+        <div class="sg-token">
+          <div class="sg-token-swatch" style="background:#1f6f9c"></div>
+          <div class="sg-token-name">--sg-blue-ink</div>
+          <div class="sg-token-value">#1f6f9c 蓝色墨色</div>
+        </div>
+        <div class="sg-token">
+          <div class="sg-token-swatch" style="background:#b4bdcb"></div>
+          <div class="sg-token-name">--sg-umbra</div>
+          <div class="sg-token-value">#b4bdcb 暗侧阴影</div>
+        </div>
+        <div class="sg-token">
+          <div class="sg-token-swatch" style="background:#ffffff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05)"></div>
+          <div class="sg-token-name">--sg-lux</div>
+          <div class="sg-token-value">#ffffff 亮侧受光</div>
+        </div>
+        <div class="sg-token">
+          <div class="sg-token-swatch" style="background:rgba(248,251,255,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)"></div>
+          <div class="sg-token-name">--sg-glass-bg</div>
+          <div class="sg-token-value">55% 磨砂白</div>
+        </div>
+        <div class="sg-token">
+          <div class="sg-token-swatch" style="border-radius:16px;background:#e7ebf2;box-shadow:6px 6px 12px #b4bdcb,-6px -6px 12px #fff"></div>
+          <div class="sg-token-name">--sg-raise-shadow</div>
+          <div class="sg-token-value">双向浮雕阴影</div>
+        </div>
+        <div class="sg-token">
+          <div class="sg-token-swatch" style="border-radius:16px;background:#d6dbe4;box-shadow:inset 2px 2px 5px #b4bdcb,inset -3px -3px 7px #fff"></div>
+          <div class="sg-token-name">--sg-sink-shadow</div>
+          <div class="sg-token-value">内凹井阴影</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 按钮 -->
+    <section class="lab-section" id="buttons">
+      <div class="lab-section-head">
+        <span class="lab-section-index">02</span>
+        <h2 class="lab-section-title">按钮</h2>
+      </div>
+      <p class="lab-section-desc">外凸常态 → 悬停抬升 → 按压沉入内凹，弹簧回弹曲线与首页卡片一致。</p>
+      <div class="lab-grid lab-grid--2">
+        <div class="sg-card sg-card--neu">
+          <h3 class="sg-card-title">主操作</h3>
+          <p class="sg-card-desc">品牌蓝软浮雕，用于发送、生成、确认等主路径。</p>
+          <div class="sg-row">
+            <button type="button" class="sg-btn sg-btn--primary">发送并生成</button>
+            <button type="button" class="sg-btn sg-btn--primary sg-btn--sm">验证并启用</button>
+            <button type="button" class="sg-btn sg-btn--quiet">稍后再说</button>
+          </div>
+        </div>
+        <div class="sg-card sg-card--neu">
+          <h3 class="sg-card-title">次要操作与圆形图标钮</h3>
+          <p class="sg-card-desc">基底色浮雕保持安静，按压态沉入井中。</p>
+          <div class="sg-row">
+            <button type="button" class="sg-btn sg-btn--soft">刷新列表</button>
+            <button type="button" class="sg-btn sg-btn--soft sg-btn--sm">下载 .html</button>
+            <button type="button" class="sg-icon-btn" aria-label="收藏" data-toggle-on>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.6 4.9 6.9 4.9c2 0 3.7 1.1 5.1 3 1.4-1.9 3.1-3 5.1-3 3.3 0 5.5 3.1 4.2 6.4-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>
+            </button>
+            <button type="button" class="sg-icon-btn" aria-label="设置" data-toggle-on>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2.1-1.2L14 3h-4l-.5 2.7a7 7 0 0 0-2.1 1.2l-2.3-1-2 3.4 2 1.5a7 7 0 0 0 0 2.4l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2.1 1.2L10 21h4l.5-2.7a7 7 0 0 0 2.1-1.2l2.3 1 2-3.4-2-1.5c.06-.4.1-.8.1-1.2z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 表单 -->
+    <section class="lab-section" id="forms">
+      <div class="lab-section-head">
+        <span class="lab-section-index">03</span>
+        <h2 class="lab-section-title">表单与输入</h2>
+      </div>
+      <p class="lab-section-desc">输入区一律内凹成井，聚焦时井沿泛起品牌蓝描边。</p>
+      <div class="lab-grid lab-grid--2">
+        <div class="sg-card sg-card--neu sg-col">
+          <div class="sg-field">
+            <label class="sg-label" for="lab-topic">课件需求</label>
+            <textarea id="lab-topic" class="sg-textarea" placeholder="例如：制作 5 页《登鹳雀楼》课件并与王之涣对话"></textarea>
+          </div>
+          <div class="sg-field">
+            <label class="sg-label" for="lab-key">API Key</label>
+            <input id="lab-key" class="sg-input" type="password" placeholder="sk-…" />
+          </div>
+          <div class="sg-row">
+            <button type="button" class="sg-btn sg-btn--primary sg-btn--sm">保存配置</button>
+            <button type="button" class="sg-btn sg-btn--soft sg-btn--sm">清除</button>
+          </div>
+        </div>
+        <div class="sg-card sg-card--neu sg-col">
+          <label class="sg-switch">
+            <input type="checkbox" checked />
+            <span class="sg-switch-track"><span class="sg-switch-knob"></span></span>
+            <span class="sg-switch-text">生成完成后自动打开预览</span>
+          </label>
+          <label class="sg-switch">
+            <input type="checkbox" />
+            <span class="sg-switch-track"><span class="sg-switch-knob"></span></span>
+            <span class="sg-switch-text">允许课件上架探索空间</span>
+          </label>
+          <label class="sg-check">
+            <input type="checkbox" checked />
+            <span class="sg-check-box">✓</span>
+            已阅读创作者分账协议（90% / 10%）
+          </label>
+          <div class="sg-slider">
+            <div class="sg-slider-head">
+              <span>课件页数</span>
+              <span class="sg-slider-value" id="lab-slider-value">8 页</span>
+            </div>
+            <input type="range" min="3" max="20" value="8" id="lab-slider" aria-label="课件页数" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 导航与反馈 -->
+    <section class="lab-section" id="feedback">
+      <div class="lab-section-head">
+        <span class="lab-section-index">04</span>
+        <h2 class="lab-section-title">导航、徽章与进度</h2>
+      </div>
+      <div class="lab-grid lab-grid--2">
+        <div class="sg-card sg-card--neu sg-col">
+          <h3 class="sg-card-title">分段选择器</h3>
+          <div class="sg-row">
+            <div class="sg-segmented" role="tablist" aria-label="视图切换" data-segmented>
+              <button type="button" class="sg-segmented-btn is-active" role="tab" aria-selected="true">首页</button>
+              <button type="button" class="sg-segmented-btn" role="tab" aria-selected="false">课件工坊</button>
+              <button type="button" class="sg-segmented-btn" role="tab" aria-selected="false">探索空间</button>
+            </div>
+          </div>
+          <h3 class="sg-card-title" style="margin-top:8px">筛选芯片</h3>
+          <div class="sg-row" data-chips>
+            <button type="button" class="sg-chip is-active">全部精选</button>
+            <button type="button" class="sg-chip">01 古人对话</button>
+            <button type="button" class="sg-chip">03 数学三维</button>
+            <button type="button" class="sg-chip">06 单词竞技</button>
+          </div>
+          <div class="sg-row">
+            <span class="sg-badge sg-badge--blue">使用中</span>
+            <span class="sg-badge sg-badge--neu">标准版</span>
+            <span class="sg-badge sg-badge--neu">管理员</span>
+          </div>
+        </div>
+        <div class="sg-card sg-card--neu sg-col">
+          <h3 class="sg-card-title">头像与进度</h3>
+          <div class="sg-row">
+            <span class="sg-avatar-stack">
+              <span class="sg-avatar">林</span>
+              <span class="sg-avatar sg-avatar--mint">苏</span>
+              <span class="sg-avatar sg-avatar--sand">李</span>
+            </span>
+            <span class="sg-badge sg-badge--neu">3 位教师协作中</span>
+          </div>
+          <div class="sg-progress">
+            <div class="sg-progress-meta"><span>LV.3</span><span>2,680 / 5,000</span></div>
+            <div class="sg-progress-track">
+              <span class="sg-progress-fill" style="--sg-progress: 53.6%"></span>
+            </div>
+          </div>
+          <div class="sg-progress">
+            <div class="sg-progress-meta"><span>本月生成额度</span><span>12 / 30</span></div>
+            <div class="sg-progress-track">
+              <span class="sg-progress-fill" style="--sg-progress: 40%"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 玻璃材质 -->
+    <section class="lab-section" id="glass">
+      <div class="lab-section-head">
+        <span class="lab-section-index">05</span>
+        <h2 class="lab-section-title">磨砂玻璃材质</h2>
+      </div>
+      <p class="lab-section-desc">垫一张首页同款黏土城市，验证 backdrop-filter 的真实透过率与多层倒角边缘。</p>
+      <div class="lab-glass-band">
+        <div class="lab-grid lab-grid--3">
+          <div class="sg-card sg-card--glass sg-col">
+            <h3 class="sg-card-title">HTML 工作流</h3>
+            <p class="sg-card-desc">可视化编排 · 一键生成课件网页</p>
+            <div class="sg-row">
+              <button type="button" class="sg-btn sg-btn--glass sg-btn--sm">进入工坊 →</button>
+            </div>
+          </div>
+          <div class="sg-card sg-card--glass sg-col">
+            <h3 class="sg-card-title">玻璃输入井</h3>
+            <div class="sg-field">
+              <input class="sg-input" type="text" placeholder="在玻璃上搜索课件…" style="background:rgba(255,255,255,.45)" />
+            </div>
+            <div class="sg-row">
+              <span class="sg-badge sg-badge--blue">frosted · blur 18</span>
+            </div>
+          </div>
+          <div class="sg-card sg-card--glass sg-col">
+            <h3 class="sg-card-title">薄玻璃叠层</h3>
+            <div class="sg-well sg-glass-subtle" style="background:rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)">
+              subtle 材质用于卡片内部的次级区域，blur 降至 6px，描边更弱。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 组合示范 -->
+    <section class="lab-section" id="combo">
+      <div class="lab-section-head">
+        <span class="lab-section-index">06</span>
+        <h2 class="lab-section-title">组合示范 · 积分卡</h2>
+      </div>
+      <div class="lab-grid lab-grid--2">
+        <div class="sg-card sg-card--neu">
+          <div class="sg-credits">
+            <div class="sg-credits-top">
+              <span class="sg-credits-coin">🪙</span>
+              <div>
+                <div class="sg-credits-label">当前积分 · 标准版</div>
+                <div class="sg-credits-number">2,680 <small>/ 5,000</small></div>
+              </div>
+            </div>
+            <div class="sg-progress">
+              <div class="sg-progress-meta"><span>LV.3</span><span>还差 2,320 升级</span></div>
+              <div class="sg-progress-track">
+                <span class="sg-progress-fill" style="--sg-progress: 53.6%"></span>
+              </div>
+            </div>
+            <div class="sg-row">
+              <button type="button" class="sg-btn sg-btn--primary sg-btn--sm">去充值</button>
+              <button type="button" class="sg-btn sg-btn--soft sg-btn--sm">积分明细</button>
+            </div>
+          </div>
+        </div>
+        <div class="sg-card sg-card--neu sg-col">
+          <h3 class="sg-card-title">卡内内凹井</h3>
+          <p class="sg-card-desc">well 结构用于承放次级信息、代码片段或插图底板。</p>
+          <div class="sg-well">
+            创作者分账 90% · 平台服务费 10%<br />
+            支付宝异步验签幂等 · 主动查单补偿
+          </div>
+          <div class="sg-row">
+            <button type="button" class="sg-chip is-active">验签通过</button>
+            <button type="button" class="sg-chip">退款幂等</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="lab-footer">
+      材质算法参考（MIT License）：Themesberg Neumorphism UI（双向浮雕 / 内凹阴影、圆形按钮）·
+      SoftUI CSS（基底与阴影双色、圆角标尺）· glasscn-components（frosted / subtle 玻璃配方与多层倒角结构）。
+      本页面为 ZIMA 组件实验室预览，视觉验收通过前不并入正式页面。
+    </footer>
+  </main>
+
+  <script>
+    // 分段选择器
+    document.querySelectorAll("[data-segmented]").forEach(function (group) {
+      group.addEventListener("click", function (e) {
+        var btn = e.target.closest(".sg-segmented-btn");
+        if (!btn) return;
+        group.querySelectorAll(".sg-segmented-btn").forEach(function (b) {
+          b.classList.toggle("is-active", b === btn);
+          b.setAttribute("aria-selected", b === btn ? "true" : "false");
+        });
+      });
+    });
+
+    // 芯片单选
+    document.querySelectorAll("[data-chips]").forEach(function (group) {
+      group.addEventListener("click", function (e) {
+        var chip = e.target.closest(".sg-chip");
+        if (!chip) return;
+        group.querySelectorAll(".sg-chip").forEach(function (c) {
+          c.classList.toggle("is-active", c === chip);
+        });
+      });
+    });
+
+    // 圆形图标钮：点按切换压入态
+    document.querySelectorAll("[data-toggle-on]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        btn.classList.toggle("is-on");
+      });
+    });
+
+    // 滑杆实时数值
+    var slider = document.getElementById("lab-slider");
+    var sliderValue = document.getElementById("lab-slider-value");
+    if (slider && sliderValue) {
+      slider.addEventListener("input", function () {
+        sliderValue.textContent = slider.value + " 页";
+      });
+    }
+  </script>
+</body>
+</html>

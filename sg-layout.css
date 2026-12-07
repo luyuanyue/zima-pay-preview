@@ -1,0 +1,484 @@
+/* ==========================================================================
+   ZIMA 页面布局层 · sg-layout.css
+   --------------------------------------------------------------------------
+   区块组织手法参考两个 MIT 项目（只借鉴布局思路，本文件全部为 ZIMA 独立手写，
+   未复制原仓任何 CSS 片段，因此不产生 MIT 署名义务）：
+   - konstantinWDK/react-components (MIT, (c) 2026 konstantinwdk)  sections/* templates/*
+   - shadcnspace/shadcnspace        (MIT, (c) 2026 Shadcn Space) blocks/* layout/*
+   落到本项目的通用手法：区块头左标题右操作、非对称分栏、12 栅格 bento、
+   步骤条连接线、容器查询降列、只加顶部内边距的区块节奏。
+   ========================================================================== */
+
+/* ==========================================================================
+   1. 首页：中心品牌焦点
+   --------------------------------------------------------------------------
+   四张功能面板占据四角，中间天然留出一条中轴空带 —— 把品牌标识放进去，
+   形成「视觉焦点 → 能力标签 → 功能入口」的阅读顺序，而不是四张同款卡片平铺。
+   ========================================================================== */
+.home-brand {
+  position: absolute;
+  left: 50%;
+  /* 中轴被背景图里的人物占据，品牌块收到底部居中，作为人物下方的落款 */
+  top: auto;
+  bottom: clamp(18px, 4.5vh, 46px);
+  transform: translateX(-50%);
+  z-index: 2;
+  width: min(390px, calc(100% - 2 * (var(--card-size-x) + var(--card-edge-x))));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.home-brand-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 15px;
+  border-radius: var(--sg-r-full);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  box-shadow: 0 8px 22px rgba(74, 92, 118, 0.13);
+  color: var(--sg-blue-ink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.home-brand-title {
+  margin: 0;
+  font-size: clamp(34px, 3.8vw, 54px);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  color: #2b323c;
+  text-shadow: 0 16px 38px rgba(255, 255, 255, 0.62);
+}
+
+.home-brand-sub {
+  margin: 0;
+  max-width: 21em;
+  color: #5b6472;
+  font-size: clamp(12px, 1vw, 13.5px);
+  line-height: 1.75;
+  text-shadow: 0 2px 12px rgba(255, 255, 255, 0.78);
+}
+
+.home-brand-points {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-brand-points li {
+  padding: 4px 11px;
+  border-radius: var(--sg-r-full);
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  box-shadow: 0 4px 12px rgba(74, 92, 118, 0.1);
+  color: #4d5765;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* 中轴空带在窄屏会被面板占满，品牌焦点收起，把版面完整让给功能面板 */
+@media (max-width: 960px) {
+  .home-brand {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   2. 区块头：左标题右操作（替代「标题+副标题+按钮」平铺）
+   ========================================================================== */
+.zone-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(150, 160, 178, 0.28);
+}
+
+.zone-head__lead {
+  min-width: 0;
+}
+
+.zone-head__eyebrow {
+  display: inline-block;
+  margin-bottom: 5px;
+  color: var(--sg-blue-ink);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.zone-head__title {
+  margin: 0;
+  color: var(--sg-ink);
+  font-size: clamp(17px, 1.5vw, 21px);
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  line-height: 1.25;
+}
+
+.zone-head__desc {
+  margin: 5px 0 0;
+  max-width: 52em;
+  color: var(--sg-muted);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.zone-head__aside {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   3. 工作台三区：创作区 / 工具区 / 预览区
+   ========================================================================== */
+.studio-zone {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(150, 160, 178, 0.28);
+}
+
+.studio-zone__index {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--sg-blue-fill);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.studio-zone__title {
+  color: var(--sg-ink);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.studio-zone__hint {
+  margin-left: auto;
+  color: var(--sg-muted);
+  font-size: 11.5px;
+  text-align: right;
+}
+
+@media (max-width: 720px) {
+  .studio-zone__hint {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   4. 交易平台：作品是主体，调试台收进折叠区
+   ========================================================================== */
+.cards-grid-3 {
+  display: grid;
+  gap: 1.1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 258px), 1fr));
+}
+
+/* 调试控制台：默认收起，不与作品陈列抢视觉 */
+.market-console {
+  border: 1px solid var(--sg-glass-border);
+  border-radius: var(--sg-r-lg);
+  background: rgba(248, 251, 255, 0.45);
+  overflow: hidden;
+}
+
+.market-console > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 18px;
+  cursor: pointer;
+  list-style: none;
+  color: var(--sg-ink-soft);
+  font-size: 13px;
+  font-weight: 650;
+  transition: color 0.18s var(--sg-ease-out), background-color 0.18s var(--sg-ease-out);
+}
+
+.market-console > summary::-webkit-details-marker {
+  display: none;
+}
+
+.market-console > summary::after {
+  content: "";
+  margin-left: auto;
+  width: 8px;
+  height: 8px;
+  border-right: 1.8px solid currentColor;
+  border-bottom: 1.8px solid currentColor;
+  transform: rotate(45deg) translate(-2px, -2px);
+  transition: transform 0.2s var(--sg-ease-out);
+}
+
+.market-console[open] > summary::after {
+  transform: rotate(-135deg) translate(-2px, -2px);
+}
+
+.market-console > summary:hover {
+  color: var(--sg-ink);
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.market-console__tag {
+  padding: 2px 8px;
+  border-radius: var(--sg-r-full);
+  background: var(--sg-blue-soft);
+  color: var(--sg-blue-ink);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.market-console .card {
+  border: 0;
+  border-top: 1px solid var(--sg-glass-border);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   5. 个人中心：左侧 sticky 分区导航 + 右侧内容
+   --------------------------------------------------------------------------
+   对应 commit 88a1656 引入的 data-account-content 分类（账号 / 登录 / 模型接口 /
+   充值），把原本一条长滚动拆成「导航 + 内容」两栏，滚动时导航常驻。
+   ========================================================================== */
+.profile-dialog[open] {
+  display: grid;
+  grid-template-columns: 156px minmax(0, 1fr);
+  grid-template-rows: auto repeat(4, auto);
+  column-gap: 24px;
+  align-content: start;
+  width: min(880px, calc(100% - 32px));
+}
+
+.profile-dialog > .modal-header {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+
+.profile-dialog > .profile-rail {
+  grid-column: 1;
+  grid-row: 2 / span 4;
+  position: sticky;
+  top: 72px;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 9px;
+  border-radius: var(--sg-r-lg);
+  background: rgba(255, 255, 255, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: var(--sg-raise-shadow-sm);
+}
+
+.profile-rail__title {
+  padding: 0 8px 7px;
+  color: var(--sg-muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.profile-rail__link {
+  display: block;
+  padding: 7px 10px;
+  border-radius: var(--sg-r-sm);
+  color: var(--sg-ink-soft);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.18s var(--sg-ease-out), color 0.18s var(--sg-ease-out);
+}
+
+.profile-rail__link:hover {
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--sg-blue-ink);
+}
+
+.profile-dialog > .profile-account {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.profile-dialog > .profile-openai {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+.profile-dialog > .profile-agent-api {
+  grid-column: 2;
+  grid-row: 4;
+}
+
+.profile-dialog > .profile-recharge {
+  grid-column: 2;
+  grid-row: 5;
+}
+
+/* 锚点跳转时别被吸顶的标题栏盖住 */
+.profile-dialog > .profile-account,
+.profile-dialog > .profile-openai,
+.profile-dialog > .profile-agent-api,
+.profile-dialog > .profile-recharge {
+  scroll-margin-top: 84px;
+}
+
+@media (max-width: 860px) {
+  .profile-dialog[open] {
+    display: block;
+    width: min(680px, calc(100% - 32px));
+  }
+
+  /* 必须与上面的 .profile-dialog > .profile-rail（0-2-0）同特异性才压得住 */
+  .profile-dialog > .profile-rail {
+    display: none;
+  }
+}
+
+/* 竖屏手机：弹窗收窄、内边距与 sticky 头部同步收缩 */
+@media (max-width: 640px) {
+  .profile-dialog[open] {
+    width: calc(100% - 20px);
+    padding: 14px;
+    border-radius: var(--sg-r-lg);
+  }
+}
+
+/* ==========================================================================
+   6. 交互手感：背景失焦 + 组件丝滑放大（全部走合成层）
+   --------------------------------------------------------------------------
+   现状：home.css 的面板体系靠 --card-travel / --card-facing-* 注册属性过渡，
+   外加 home.js 逐帧写 --scene-pitch / --scene-yaw / --card-width-scale；
+   hover 时每帧触发样式重算（1432×828 实测 RecalcStyleCount 249、142 帧里
+   61 帧 > 32ms），同时非焦点面板还挂着 filter: blur()。
+   现在改为：面板只做 transform 缩放（合成层动画），背景用一层静态模糊副本
+   做透明度交叉淡入 —— 模糊只栅格化一次，之后每帧只有 opacity 与 transform。
+   ========================================================================== */
+
+/* 背景失焦层：background: inherit 直接拿 .app-shell 当前生效的那份背景
+   （含 :has(#view-home.is-active) 覆盖后的图），外扩 24px 吃掉模糊边缘。
+   外扩会撑出 24px 滚动溢出，所以 .app-shell 同时收 overflow: clip。 */
+.app-shell {
+  position: relative;
+  overflow: clip;
+}
+
+/* 注意：这条基础规则不能带 ID 选择器（:has(#view-home.is-active) 会把特异性抬到 1-2-0，
+   反而压过下面的悬浮触发规则，背景模糊会完全不生效）。 */
+.app-shell::before {
+  content: "";
+  position: absolute;
+  inset: -24px;
+  background: inherit;
+  filter: blur(10px) saturate(1.04);
+  /* 0.004 而不是 0：让模糊层始终完成栅格化，否则第一次悬浮要现算整页模糊，
+     实测会砸出 100~166ms 的单帧；0.4% 不透明度肉眼不可见 */
+  opacity: 0.004;
+  pointer-events: none;
+  will-change: opacity;
+  transition: opacity 160ms var(--sg-ease-out);
+}
+
+/* 悬浮触发保持单层 :has()：与视图判断串联成双 :has() 链会明显抬高失效开销 */
+.app-shell:has(.home-panel:hover)::before,
+.app-shell:has(.home-panel.is-raised)::before,
+.app-shell:has(.module-chip:hover)::before {
+  opacity: 1;
+}
+
+/* 视图容器：#view-studio / #view-market 整版磨砂（1132×874 的 backdrop-filter）
+   会让工作台与探索空间每帧重算一次全屏模糊（实测工作台静止只有 35 FPS）→
+   改为不透明底色，玻璃感由底色 + 描边 + 阴影维持。 */
+#view-studio,
+#view-market {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: rgba(248, 251, 255, 0.88);
+}
+
+/* 面板：停掉 3D 透视位移与注册属性过渡，只留合成层缩放 */
+.home-stage,
+.home-stage:has(.home-panel.is-raised) {
+  --home-focus-blur: 0px;
+  transition: none;
+}
+
+.home-panel,
+.home-panel:hover,
+.home-panel:active {
+  transform: none;
+  transition: none;
+  will-change: auto;
+}
+
+.home-panel-surface {
+  transform: none;
+  will-change: transform;
+  /* 只过渡 transform：底色/阴影/描边的过渡会让四块面板在悬浮期间逐帧重绘，
+     实测八轮中位数 22 → 14 帧 >32ms（软件渲染）。材质变化改为瞬时到位。 */
+  transition: transform 420ms var(--sg-ease-spring);
+}
+
+.home-panel:hover .home-panel-surface,
+.home-panel.is-raised .home-panel-surface {
+  transform: translateY(-4px) scale(1.06);
+}
+
+/* 悬浮期间整页背景已经失焦，面板自身的 backdrop-filter 每帧重算是唯一瓶颈
+   （消融实测：保留时 160 帧里 41 帧 >32ms，去掉后 0 帧）→ 悬浮期间整组关掉，
+   玻璃质感改由加厚的奶白底色维持；未悬浮时面板仍保留真实磨砂。 */
+.home-stage:has(.home-panel:hover) .home-panel-surface,
+.home-stage:has(.home-panel.is-raised) .home-panel-surface {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background-color: rgba(250, 252, 255, 0.86);
+}
+
+/* 插图不再单独缩放：面板整体放大已经带出同样的视觉，静态滤镜只栅格化一次 */
+.home-panel-art {
+  transform: scale(1.08);
+  transition: none;
+}
+
+.home-panel:hover .home-panel-art,
+.home-panel.is-raised .home-panel-art {
+  transform: scale(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shell::before,
+  .home-panel-surface {
+    transition: none;
+  }
+}
+

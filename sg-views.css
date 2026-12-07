@@ -1,0 +1,883 @@
+/* ==========================================================================
+   ZIMA Soft Glass UI · 视图与弹窗接线层（sg-views.css）
+   --------------------------------------------------------------------------
+   把 sg-tokens.css 的材质配方接到三个非首页视图与弹窗上：
+     #view-studio  AI 课件工坊
+     #view-market  探索空间
+     #profile-dialog / .modal-backdrop 弹层
+   只声明材质（底色 / 圆角 / 阴影 / 描边 / 动效曲线），不改布局几何，
+   全部参数引用 --sg-* 设计变量，与 ui-lab.html 同一份配方。
+   加载顺序在 theme-clay.css 之后，同优先级下本层生效。
+   ========================================================================== */
+
+/* ---------- 视图容器：整版磨砂玻璃面板（glasscn frosted 配方） ---------- */
+#view-studio,
+#view-market {
+  background: var(--sg-glass-bg);
+  border: 1px solid var(--sg-glass-border);
+  border-radius: var(--sg-r-xl);
+  -webkit-backdrop-filter: blur(var(--sg-glass-blur)) saturate(var(--sg-glass-saturate));
+  backdrop-filter: blur(var(--sg-glass-blur)) saturate(var(--sg-glass-saturate));
+  /* 带 filter 会变成 backdrop-root，自身 backdrop-filter 直接失效 */
+  filter: none;
+  box-shadow: var(--sg-bevel), var(--sg-drop);
+}
+
+/* ---------- 视图内卡片：外凸新拟态（Themesberg 双向阴影） ---------- */
+#view-studio .card,
+#view-market .card,
+dialog .card {
+  background: var(--sg-bg-raise);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: var(--sg-r-lg);
+  box-shadow: var(--sg-raise-shadow-lg);
+}
+
+.card-title {
+  color: var(--sg-ink);
+}
+
+.card-desc {
+  color: var(--sg-muted);
+}
+
+.page-title {
+  color: var(--sg-ink);
+}
+
+.page-subtitle {
+  color: var(--sg-ink-soft);
+}
+
+.muted-text {
+  color: var(--sg-muted);
+}
+
+.form-label {
+  color: var(--sg-ink-soft);
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+/* ---------- 按钮：Soft Glass 三档（primary 蓝浮雕 / secondary 软浮雕 / ghost 玻璃） ---------- */
+.btn {
+  border: 0;
+  border-radius: var(--sg-r-full);
+  color: var(--sg-ink);
+  transition:
+    transform var(--sg-t-fast) var(--sg-ease-spring),
+    box-shadow var(--sg-t-base) var(--sg-ease-out),
+    background var(--sg-t-base) var(--sg-ease-out),
+    color var(--sg-t-base) var(--sg-ease-out);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--sg-blue-ink);
+  outline-offset: 3px;
+}
+
+/* 主按钮：品牌蓝软浮雕，按压沉入（Themesberg pressed 态） */
+.btn-primary {
+  background: var(--sg-blue-fill);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -2px 4px rgba(31, 111, 156, 0.25),
+    5px 5px 12px var(--sg-umbra),
+    -4px -4px 10px var(--sg-lux);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(165deg, #abdcf5, #7cc2e9);
+  transform: translateY(-1.5px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -2px 4px rgba(31, 111, 156, 0.22),
+    7px 7px 16px var(--sg-umbra),
+    -5px -5px 12px var(--sg-lux);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0.5px);
+  background: linear-gradient(165deg, #8ac8ec, #66b3e2);
+  box-shadow:
+    inset 2px 3px 6px rgba(31, 111, 156, 0.35),
+    inset -2px -2px 5px rgba(255, 255, 255, 0.35);
+}
+
+/* 次按钮：基底色外凸软浮雕 */
+.btn-secondary {
+  background: var(--sg-bg-raise);
+  color: var(--sg-ink);
+  box-shadow: var(--sg-raise-shadow);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--sg-bg-raise);
+  transform: translateY(-1.5px);
+  box-shadow: var(--sg-raise-shadow-lg);
+}
+
+.btn-secondary:active:not(:disabled) {
+  transform: translateY(0.5px);
+  background: var(--sg-bg-sink);
+  box-shadow: var(--sg-sink-shadow-sm);
+}
+
+/* 幽灵按钮：薄玻璃（glasscn subtle，用于面板与插图背景之上） */
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  backdrop-filter: blur(10px) saturate(160%);
+  filter: none;
+  color: var(--sg-ink);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 8px 20px -6px rgba(74, 92, 118, 0.25);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.6);
+  transform: translateY(-1.5px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 12px 26px -8px rgba(74, 92, 118, 0.3);
+}
+
+.btn-ghost:active:not(:disabled) {
+  transform: translateY(0.5px);
+  background: rgba(236, 242, 249, 0.55);
+  box-shadow: var(--sg-sink-shadow-sm);
+}
+
+/* 危险幽灵：保留警示色，材质对齐软浮雕 */
+.btn-danger-ghost {
+  background: var(--sg-bg-raise);
+  color: var(--danger);
+  box-shadow: var(--sg-raise-shadow-sm);
+}
+
+.btn-danger-ghost:hover:not(:disabled) {
+  background: var(--danger-soft);
+  transform: translateY(-1px);
+  box-shadow: var(--sg-raise-shadow);
+}
+
+/* 圆形图标按钮（弹窗 ✕ / 返回，Themesberg circle btn） */
+.btn-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sg-bg-raise);
+  color: var(--sg-ink-soft);
+  font-size: 15px;
+  box-shadow: var(--sg-raise-shadow-sm);
+  transition:
+    transform var(--sg-t-fast) var(--sg-ease-spring),
+    box-shadow var(--sg-t-base) var(--sg-ease-out),
+    color var(--sg-t-base) var(--sg-ease-out);
+}
+
+.btn-icon:hover {
+  transform: translateY(-1.5px) scale(1.04);
+  color: var(--sg-blue-ink);
+  box-shadow: var(--sg-raise-shadow-lg);
+}
+
+.btn-icon:active {
+  transform: scale(0.94);
+  background: var(--sg-bg-sink);
+  color: var(--sg-blue-ink);
+  box-shadow: var(--sg-sink-shadow-sm);
+}
+
+.btn-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.btn-link-xs {
+  color: var(--sg-blue-ink);
+  transition: color var(--sg-t-fast) var(--sg-ease-out);
+}
+
+.btn-link-xs:hover {
+  color: var(--sg-blue-deep);
+}
+
+/* ---------- 表单：内凹输入井（SoftUI inset 算法） ---------- */
+.input,
+.select,
+.textarea {
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: var(--sg-r-md);
+  background: var(--sg-bg-sink);
+  color: var(--sg-ink);
+  box-shadow: var(--sg-sink-shadow-sm);
+  transition:
+    box-shadow var(--sg-t-base) var(--sg-ease-out),
+    border-color var(--sg-t-base) var(--sg-ease-out),
+    background var(--sg-t-base) var(--sg-ease-out);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--sg-muted);
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--sg-blue);
+  background: var(--sg-bg-raise);
+  box-shadow:
+    var(--sg-sink-shadow-sm),
+    0 0 0 3px rgba(124, 190, 231, 0.28);
+}
+
+.static-field {
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: var(--sg-r-md);
+  background: var(--sg-bg-sink);
+  color: var(--sg-ink-soft);
+  box-shadow: var(--sg-sink-shadow-sm);
+}
+
+.range-input {
+  accent-color: var(--sg-blue-ink);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--sg-blue-ink);
+}
+
+/* 复选卡：外凸可选卡，选中沉入并染品牌蓝 */
+.checkbox-card {
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: var(--sg-r-md);
+  background: var(--sg-bg-raise);
+  box-shadow: var(--sg-raise-shadow-sm);
+  transition:
+    box-shadow var(--sg-t-base) var(--sg-ease-out),
+    background var(--sg-t-base) var(--sg-ease-out),
+    transform var(--sg-t-fast) var(--sg-ease-spring);
+}
+
+.checkbox-card:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--sg-raise-shadow);
+}
+
+.checkbox-card:has(input:checked) {
+  background: var(--sg-blue-soft);
+  box-shadow:
+    var(--sg-sink-shadow-sm),
+    inset 0 0 0 1px rgba(124, 190, 231, 0.45);
+}
+
+.checkbox-title {
+  color: var(--sg-ink);
+}
+
+.checkbox-desc {
+  color: var(--sg-muted);
+}
+
+.toggle-inline {
+  color: var(--sg-ink-soft);
+}
+
+/* ---------- 筛选药丸：外凸软浮雕，选中沉入染蓝 ---------- */
+.filter-pill,
+.deck-pill {
+  border: 0;
+  border-radius: var(--sg-r-full);
+  background: var(--sg-bg-raise);
+  color: var(--sg-ink-soft);
+  box-shadow: var(--sg-raise-shadow-sm);
+  transition:
+    transform var(--sg-t-fast) var(--sg-ease-spring),
+    box-shadow var(--sg-t-base) var(--sg-ease-out),
+    background var(--sg-t-base) var(--sg-ease-out),
+    color var(--sg-t-base) var(--sg-ease-out);
+}
+
+.filter-pill:hover,
+.deck-pill:hover {
+  transform: translateY(-1px);
+  color: var(--sg-ink);
+  box-shadow: var(--sg-raise-shadow);
+}
+
+.filter-pill:active,
+.deck-pill:active {
+  transform: scale(0.97);
+}
+
+.filter-pill.is-active,
+.deck-pill.is-active {
+  background: var(--sg-blue-soft);
+  color: var(--sg-blue-deep);
+  box-shadow:
+    var(--sg-sink-shadow-sm),
+    inset 0 0 0 1px rgba(124, 190, 231, 0.45);
+}
+
+/* ---------- 六大功能芯片：软玻璃开关（内凹轨道 + 外凸滑珠） ----------
+   配方同 .sg-switch（sg-tokens.css），纯伪元素实现，DOM/JS 不动：
+   ::before = 轨道，::after = 滑珠，aria-pressed 切换开态。 */
+.module-chip {
+  position: relative;
+  min-height: 46px;
+  padding: 8px 56px 8px 9px;
+  font-size: 11.5px;
+  text-wrap: balance;
+  border: 0;
+  border-radius: var(--sg-r-md);
+  background: var(--sg-bg-raise);
+  color: var(--sg-ink-soft);
+  box-shadow: var(--sg-raise-shadow-sm);
+  transition:
+    transform var(--sg-t-fast) var(--sg-ease-spring),
+    box-shadow var(--sg-t-base) var(--sg-ease-out),
+    background var(--sg-t-base) var(--sg-ease-out),
+    color var(--sg-t-base) var(--sg-ease-out);
+}
+
+.module-chip::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  width: 40px;
+  height: 22px;
+  transform: translateY(-50%);
+  border-radius: var(--sg-r-full);
+  background: var(--sg-bg-sink);
+  box-shadow: var(--sg-sink-shadow-sm);
+  transition:
+    background var(--sg-t-base) var(--sg-ease-out),
+    box-shadow var(--sg-t-base) var(--sg-ease-out);
+}
+
+.module-chip::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 31px;
+  width: 16px;
+  height: 16px;
+  transform: translateY(-50%) translateX(0);
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffffff, #e9edf3);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    2px 2px 5px rgba(150, 160, 178, 0.6),
+    -1px -1px 3px rgba(255, 255, 255, 0.9);
+  transition: transform var(--sg-t-base) var(--sg-ease-spring);
+}
+
+.module-chip:hover {
+  transform: translateY(-1px);
+  color: var(--sg-ink);
+  box-shadow: var(--sg-raise-shadow);
+}
+
+.module-chip:active {
+  transform: scale(0.97);
+}
+
+.module-chip[aria-pressed="true"] {
+  background: var(--sg-blue-soft);
+  color: var(--sg-blue-deep);
+  transform: scale(1.04);
+}
+
+.module-chip[aria-pressed="true"]:hover {
+  transform: translateY(-1px) scale(1.04);
+}
+
+.module-chip[aria-pressed="true"]::before {
+  background: linear-gradient(180deg, #8fc9ee, #7cbee7);
+  box-shadow:
+    inset 1px 2px 4px rgba(31, 111, 156, 0.3),
+    inset -1px -1px 3px rgba(255, 255, 255, 0.4);
+}
+
+.module-chip[aria-pressed="true"]::after {
+  transform: translateY(-50%) translateX(18px);
+}
+
+.module-chip:focus-visible {
+  outline: 2px solid var(--sg-blue-ink);
+  outline-offset: 3px;
+}
+
+.module-chip > span:last-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.module-chip-code {
+  flex: 0 0 auto;
+  border-radius: 7px;
+  background: var(--sg-bg-sink);
+  color: var(--sg-ink-soft);
+  box-shadow: var(--sg-sink-shadow-sm);
+}
+
+.module-chip[aria-pressed="true"] .module-chip-code {
+  background: linear-gradient(165deg, #9fd5f2, #6fb9e5);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* ---------- 徽章 / 标签 / 指标 pill ---------- */
+.tag,
+.pill-tag,
+.metric-pill,
+.slot-pill {
+  border: 0;
+  border-radius: var(--sg-r-full);
+  background: var(--sg-bg-raise);
+  color: var(--sg-ink-soft);
+  box-shadow: var(--sg-raise-shadow-sm);
+}
+
+.tag--primary,
+.metric-pill--pro,
+.pill-tag {
+  background: var(--sg-blue-soft);
+  color: var(--sg-blue-ink);
+  box-shadow: inset 0 0 0 1px rgba(124, 190, 231, 0.4);
+}
+
+.tag--emerald,
+.metric-pill--emerald,
+.slot-pill--ready {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  box-shadow: inset 0 0 0 1px rgba(5, 150, 105, 0.28);
+}
+
+.tag--amber {
+  background: var(--amber-soft);
+  color: var(--amber);
+  box-shadow: inset 0 0 0 1px rgba(217, 119, 6, 0.28);
+}
+
+.tag--danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+  box-shadow: inset 0 0 0 1px rgba(220, 38, 38, 0.28);
+}
+
+.slot-pill--tbd {
+  background: transparent;
+  color: var(--sg-muted);
+  box-shadow: inset 0 0 0 1px rgba(150, 160, 178, 0.45);
+}
+
+/* ---------- 内凹井：消息区 / 模块面板 / 状态盒 / 详情折叠 ---------- */
+.studio-messages,
+.studio-modules-panel,
+.state-box,
+.profile-auth-session,
+.profile-auth-details,
+.static-field {
+  background: var(--sg-bg-sink);
+}
+
+.studio-messages {
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: var(--sg-r-md);
+  box-shadow: var(--sg-sink-shadow-sm);
+}
+
+.studio-message {
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--sg-ink);
+  box-shadow: var(--sg-raise-shadow-sm);
+}
+
+.studio-message--user {
+  background: var(--sg-blue-soft);
+  color: var(--sg-blue-ink);
+}
+
+.studio-modules-panel {
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: var(--sg-r-md);
+  box-shadow: var(--sg-sink-shadow-sm);
+}
+
+.studio-modules-title {
+  color: var(--sg-ink-soft);
+}
+
+.module-drawer {
+  border-top-color: rgba(150, 160, 178, 0.4);
+}
+
+.module-drawer-label {
+  color: var(--sg-ink-soft);
+}
+
+.state-box {
+  border: 0;
+  border-radius: var(--sg-r-md);
+  color: var(--sg-muted);
+  box-shadow: var(--sg-sink-shadow-sm);
+}
+
+/* 舞台框内的空态保持深色衬底，不套内凹井 */
+.stage-frame-wrap .state-box {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  box-shadow: none;
+}
+
+.state-loading {
+  color: var(--sg-muted);
+}
+
+.profile-auth-session {
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: var(--sg-r-md);
+  box-shadow: var(--sg-sink-shadow-sm);
+}
+
+.profile-auth-details {
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: var(--sg-r-md);
+  box-shadow: var(--sg-sink-shadow-sm);
+}
+
+.profile-auth-summary {
+  color: var(--sg-ink-soft);
+}
+
+.profile-auth-summary:hover,
+.studio-deck-history > summary:hover {
+  color: var(--sg-blue-deep);
+}
+
+.studio-deck-history > summary {
+  color: var(--sg-ink-soft);
+}
+
+.portrait-upload-card {
+  border: 1px dashed rgba(150, 160, 178, 0.6);
+  border-radius: var(--sg-r-md);
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.portrait-thumb {
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: var(--sg-r-sm);
+  box-shadow: var(--sg-raise-shadow-sm);
+}
+
+.portrait-filename {
+  color: var(--sg-ink);
+}
+
+/* ---------- 商品卡 / 风格卡：外凸卡片 + hover 上浮 ---------- */
+.product-card {
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: var(--sg-r-md);
+  background: var(--sg-bg-raise);
+  box-shadow: var(--sg-raise-shadow);
+  transition:
+    transform var(--sg-t-fast) var(--sg-ease-spring),
+    box-shadow var(--sg-t-base) var(--sg-ease-out);
+}
+
+.product-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.65);
+  box-shadow: var(--sg-raise-shadow-lg);
+}
+
+.product-title {
+  color: var(--sg-ink);
+}
+
+.product-desc {
+  color: var(--sg-ink-soft);
+}
+
+.product-footer {
+  border-top: 1px solid rgba(150, 160, 178, 0.35);
+}
+
+.price-tag {
+  color: var(--sg-blue-ink);
+}
+
+.style-card {
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: var(--sg-r-md);
+  background: var(--sg-bg-raise);
+  box-shadow: var(--sg-raise-shadow);
+  transition:
+    transform var(--sg-t-fast) var(--sg-ease-spring),
+    box-shadow var(--sg-t-base) var(--sg-ease-out);
+}
+
+.style-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.65);
+  box-shadow: var(--sg-raise-shadow-lg);
+}
+
+.style-thumb {
+  border-bottom: 0;
+}
+
+.style-card-name {
+  color: var(--sg-ink);
+}
+
+.style-card-sub {
+  color: var(--sg-muted);
+}
+
+/* ---------- 舞台框 / 表格 ---------- */
+.stage-frame-wrap {
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: var(--sg-r-md);
+  box-shadow: var(--sg-drop-sm);
+}
+
+.data-table th,
+.data-table td {
+  border-bottom-color: rgba(150, 160, 178, 0.3);
+}
+
+.data-table th {
+  background: var(--sg-bg-sink);
+  color: var(--sg-ink-soft);
+}
+
+/* ---------- 行内警示：保留语义色，描边改发丝线 ---------- */
+.inline-alert {
+  border-radius: var(--sg-r-sm);
+}
+
+.inline-alert--error {
+  border: 0;
+  box-shadow: inset 0 0 0 1px rgba(220, 38, 38, 0.3);
+}
+
+.inline-alert--success {
+  border: 0;
+  box-shadow: inset 0 0 0 1px rgba(5, 150, 105, 0.3);
+}
+
+/* ---------- 顶部通知条：磨砂玻璃 ---------- */
+.toast-banner {
+  border: 1px solid var(--sg-glass-border);
+  border-radius: var(--sg-r-md);
+  background: var(--sg-glass-bg);
+  -webkit-backdrop-filter: blur(var(--sg-glass-blur)) saturate(var(--sg-glass-saturate));
+  backdrop-filter: blur(var(--sg-glass-blur)) saturate(var(--sg-glass-saturate));
+  filter: none;
+  box-shadow: var(--sg-bevel), var(--sg-drop-sm);
+}
+
+/* ==========================================================================
+   弹窗：磨砂玻璃卡 + 开闭过渡
+   ========================================================================== */
+.modal-card {
+  border: 1px solid var(--sg-glass-border);
+  border-radius: var(--sg-r-lg);
+  background: var(--sg-glass-bg);
+  -webkit-backdrop-filter: blur(var(--sg-glass-blur)) saturate(var(--sg-glass-saturate));
+  backdrop-filter: blur(var(--sg-glass-blur)) saturate(var(--sg-glass-saturate));
+  /* 玻璃元素自身必须 filter:none，否则 backdrop-filter 失效 */
+  filter: none;
+  box-shadow: var(--sg-bevel), var(--sg-drop);
+  color: var(--sg-ink);
+}
+
+.profile-dialog {
+  border-radius: var(--sg-r-xl);
+}
+
+.modal-header {
+  align-items: center;
+}
+
+/* 弹窗头部吸附：滚动到子分区时返回键与 ✕ 保持可见（薄玻璃 sticky 栏） */
+.profile-dialog .modal-header {
+  position: sticky;
+  top: -20px;
+  z-index: 2;
+  margin: -20px -20px 14px;
+  padding: 12px 20px;
+  background: rgba(248, 251, 255, 0.72);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  backdrop-filter: blur(12px) saturate(160%);
+  filter: none;
+}
+
+.modal-header-lead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.modal-title {
+  color: var(--sg-ink);
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .profile-dialog .modal-header {
+    top: -14px;
+    margin: -14px -14px 12px;
+    padding: 10px 14px;
+  }
+}
+
+/* 分区之间的发丝分隔线 */
+.profile-openai,
+.profile-agent-api,
+.profile-recharge {
+  border-top: 1px solid rgba(150, 160, 178, 0.35);
+}
+
+/* 弹窗头部返回按钮：与 ✕ 同款软浮雕圆钮 */
+.profile-back-btn {
+  flex: 0 0 auto;
+}
+
+/* ---------- 开闭过渡：打开克制入场，关闭利落收起 ---------- */
+:root {
+  /* 入场：前段快速建立可见度，后段 transform 带轻微过冲（克制，不弹跳） */
+  --sg-ease-enter: cubic-bezier(0.22, 1.12, 0.36, 1);
+  /* 退出：加速收走，利落不拖 */
+  --sg-ease-exit: cubic-bezier(0.5, 0, 0.75, 0.4);
+}
+
+@keyframes sg-modal-in {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sg-modal-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+}
+
+@keyframes sg-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes sg-backdrop-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* dialog 打开：250ms（200–260 区间），transform+opacity 全程合成器动画 */
+dialog.profile-dialog[open] {
+  animation: sg-modal-in 250ms var(--sg-ease-enter);
+}
+
+dialog.profile-dialog[open]::backdrop {
+  animation: sg-backdrop-in 220ms ease-out;
+}
+
+/* dialog 关闭：170ms，比打开略快（JS 在动画结束后调用 .close()） */
+dialog.profile-dialog.is-closing {
+  animation: sg-modal-out 170ms var(--sg-ease-exit) forwards;
+  pointer-events: none;
+}
+
+dialog.profile-dialog.is-closing::backdrop {
+  animation: sg-backdrop-out 160ms ease-in forwards;
+}
+
+/* div 型弹层（上架 / 试看）：.hidden 移除时动画自动重播 */
+.modal-backdrop:not(.hidden) {
+  animation: sg-backdrop-in 200ms ease-out;
+}
+
+.modal-backdrop:not(.hidden) .modal-card {
+  animation: sg-modal-in 240ms var(--sg-ease-enter);
+}
+
+/* ---------- 性能：动画期间提到合成器层，避免每帧重排重绘 ---------- */
+.modal-backdrop:not(.hidden),
+.modal-backdrop.is-closing {
+  will-change: opacity;
+}
+
+.modal-backdrop:not(.hidden) .modal-card,
+.modal-backdrop.is-closing .modal-card,
+dialog.profile-dialog[open] {
+  will-change: transform, opacity;
+}
+
+/* 弹窗内容可滚动时不要把滚动串到背后页面 */
+.modal-card {
+  overscroll-behavior: contain;
+}
+
+/* ---------- div 型弹层退出动画：JS 加 .is-closing，动画结束才 .hidden ---------- */
+.modal-backdrop.is-closing {
+  animation: sg-backdrop-out 160ms ease-out forwards;
+  pointer-events: none;
+}
+
+.modal-backdrop.is-closing .modal-card {
+  animation: sg-modal-out 170ms var(--sg-ease-exit) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.profile-dialog[open],
+  dialog.profile-dialog.is-closing,
+  dialog.profile-dialog[open]::backdrop,
+  dialog.profile-dialog.is-closing::backdrop,
+  .modal-backdrop:not(.hidden),
+  .modal-backdrop:not(.hidden) .modal-card {
+    animation: none;
+  }
+
+  .btn,
+  .btn-icon,
+  .module-chip,
+  .filter-pill,
+  .deck-pill,
+  .checkbox-card,
+  .product-card,
+  .style-card {
+    transition: none;
+  }
+}

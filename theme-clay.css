@@ -1,0 +1,1399 @@
+/* ==========================================================================
+   黏土浅色主题（clay light）——叠在 styles.css / home.css 之上，只做覆盖
+   目标：对齐四张参考图（3D 首页 / 加载页 / 探索空间 / 课件工坊）
+   ========================================================================== */
+
+:root {
+  --bg: #eef1f5;
+  --surface: #ffffff;
+  --surface-subtle: #f4f6f9;
+  --border: #e4e8ee;
+  --border-strong: #cfd6df;
+  --text: #2c333d;
+  --text-secondary: #5c6675;
+  --text-muted: #8a93a1;
+  --primary: #7cbee7;
+  --primary-hover: #93cdee;
+  --primary-ink: #1f6f9c;
+  --primary-soft: #e8f4fb;
+  --primary-edge: #c6e3f4;
+  --primary-ring: rgba(124, 190, 231, 0.28);
+  --emerald: #3f9b7a;
+  --emerald-soft: rgba(63, 155, 122, 0.1);
+  --amber: #c08a3e;
+  --amber-soft: rgba(192, 138, 62, 0.12);
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --shadow-xs: 0 2px 6px rgba(96, 112, 134, 0.07);
+  --shadow-sm: 0 10px 24px rgba(96, 112, 134, 0.1);
+  --shadow-lg: 0 26px 60px rgba(96, 112, 134, 0.16);
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ---------- 全站黏土城市背景 ---------- */
+.app-shell,
+.app-shell:has(#view-home.is-active) {
+  background-color: #eef1f5;
+  background-image: url("./clay-city.svg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow-x: clip;
+}
+
+/* ---------- 顶部胶囊导航 ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: transparent;
+  border-bottom: 0;
+  backdrop-filter: none;
+  padding: 16px 0 4px;
+}
+
+/* 材质来自 sg-tokens.css 的 .sg-glass（首页别名接线），此处只留几何 */
+.topbar-inner {
+  position: relative;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 9px 12px 9px 16px;
+  gap: 12px;
+  border-radius: var(--sg-r-full);
+}
+
+.brand-logo {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: linear-gradient(160deg, #dbeeff, #b9dcf5);
+  color: var(--sg-blue-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 10px rgba(124, 190, 231, 0.35);
+}
+
+.brand-title {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: var(--sg-ink);
+}
+
+/* 轨道材质来自 .sg-segmented，活动药丸来自 .sg-segmented-btn.is-active（.nav-indicator 接线） */
+.nav-segmented {
+  gap: 4px;
+  border: 0;
+  border-radius: var(--sg-r-full);
+}
+
+.nav-tab {
+  padding: 8px 22px;
+  border-radius: var(--sg-r-full);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--sg-ink-soft);
+}
+
+.nav-tab.is-active {
+  color: var(--sg-blue-deep);
+}
+
+/* 材质来自 .sg-avatar（sg-tokens.css 首页别名接线） */
+.profile-avatar-button {
+  width: 42px;
+  height: 42px;
+  font-weight: 700;
+}
+
+/* 右上/左上悬浮圆钮（参考图里的汉堡与准星） */
+.clay-corner-btn {
+  position: fixed;
+  top: 22px;
+  z-index: 45;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  cursor: pointer;
+  transition: transform var(--sg-t-fast) var(--sg-ease-spring);
+}
+
+.clay-corner-btn:hover {
+  transform: translateY(-1px);
+}
+
+.clay-corner-btn--left {
+  left: 22px;
+}
+
+.clay-corner-btn--right {
+  right: 22px;
+}
+
+/* ---------- 内容面板：白卡承托 ---------- */
+.main-container {
+  max-width: 1180px;
+  padding: 10px 24px 34px;
+}
+
+#view-studio,
+#view-market {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(250, 252, 254, 0.94));
+  border: 1px solid #fff;
+  border-radius: 32px;
+  padding: 26px;
+  box-shadow: 0 30px 70px rgba(96, 112, 134, 0.18);
+}
+
+.card,
+.studio-chat-card,
+.studio-preview-card {
+  background: #fff;
+  border: 1px solid #eef1f5;
+  border-radius: 22px;
+  box-shadow: 0 12px 26px rgba(96, 112, 134, 0.08);
+}
+
+.page-title {
+  color: #2c333d;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.page-subtitle {
+  color: var(--text-muted);
+}
+
+/* ---------- 按钮 / 芯片 ---------- */
+.btn {
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: linear-gradient(160deg, #8fd0f2, #6cb6e4);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 10px 20px rgba(124, 190, 231, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(160deg, #9ad7f6, #76c0ea);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: #fff;
+  border-color: #e4e8ee;
+  color: #49515d;
+  box-shadow: 0 6px 14px rgba(96, 112, 134, 0.08);
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid #e8ecf2;
+  color: #5c6675;
+}
+
+.module-chip,
+.filter-pill,
+.deck-pill {
+  background: #fff;
+  border: 1px solid #e5eaf1;
+  border-radius: 999px;
+  color: #4d5763;
+  box-shadow: 0 4px 10px rgba(96, 112, 134, 0.06);
+}
+
+.module-chip-code {
+  background: #eaf4fb;
+  color: #2b6f96;
+  border-radius: 7px;
+}
+
+.input,
+.textarea {
+  background: #f7f9fc;
+  border: 1px solid #e5eaf1;
+  border-radius: 16px;
+  color: #2c333d;
+}
+
+.input:focus,
+.textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-ring);
+}
+
+/* ==========================================================================
+   3D 首页
+   ========================================================================== */
+/* 卡片几何变量（--scene-perspective / --card-edge-* / --card-size-* / --card-open-scale）
+   统一由下方「第五轮：按参考图重绘首页组件」段的 .home-stage 块声明，此处不再重复。 */
+
+.home-panel {
+  --card-padding: clamp(16px, 2vw, 30px);
+  --card-inner-padding: clamp(22px, 2.8vw, 44px);
+}
+
+/* 卡面材质：见下方「玻璃拟态面板」段（由 .sg-card--glass 提供） */
+
+.home-panel-copy {
+  text-shadow: none;
+}
+
+.home-panel-title {
+  color: #2c333d;
+  font-size: clamp(19px, 2.1vw, 30px);
+  letter-spacing: 0.2px;
+}
+
+.home-panel-desc {
+  color: #8a93a1;
+  font-size: clamp(11px, 1.05vw, 14px);
+}
+
+.home-panel-art {
+  filter: drop-shadow(0 10px 18px rgba(96, 112, 134, 0.14));
+}
+
+/* 积分卡：材质来自 .sg-credits + .sg-well / .sg-progress / .sg-badge（见下文同名段） */
+.home-credits-summary {
+  color: var(--sg-ink-soft);
+  text-shadow: none;
+}
+
+.home-credits-number {
+  color: var(--sg-ink);
+}
+
+.home-credits-plan {
+  color: var(--sg-blue-ink);
+}
+
+.home-credits-level {
+  justify-self: start;
+  margin-top: 2px;
+  color: var(--sg-ink-soft);
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+.home-credits-meter {
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.home-credits-meter-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: inherit;
+}
+
+.home-credits-goal {
+  display: block;
+  margin-top: 6px;
+  color: var(--sg-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 人物：光环 + 影子 + 气泡 */
+.home-character::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 2%;
+  width: 62%;
+  height: 7%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.95), rgba(198, 227, 244, 0.55) 45%, rgba(198, 227, 244, 0) 72%);
+  box-shadow: 0 0 34px rgba(150, 206, 240, 0.55);
+  pointer-events: none;
+}
+
+.home-character::before {
+  content: "zima ♥";
+  position: absolute;
+  left: 50%;
+  top: 4%;
+  transform: translateX(6%);
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #fff;
+  color: #4b5664;
+  font: 600 13px/1 var(--font-sans);
+  letter-spacing: 0.3px;
+  box-shadow: 0 10px 22px rgba(96, 112, 134, 0.16);
+  pointer-events: none;
+}
+
+/* 加载/开场页：城市底 + 大字标（背景图与首页统一，见下方「第五轮」段的 .site-intro） */
+
+.site-intro::backdrop {
+  background: transparent;
+}
+
+.intro-title {
+  color: #2c333d;
+  letter-spacing: 0.06em;
+  text-shadow: 0 10px 26px rgba(96, 112, 134, 0.18);
+}
+
+/* 全屏点击热区保持透明，只给小提示做胶囊样式 */
+.intro-continue {
+  background: transparent;
+  box-shadow: none;
+}
+
+.intro-hint {
+  right: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 9px 20px;
+  border: 1px solid #fff;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  color: #5c6675;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 12px 26px rgba(96, 112, 134, 0.16);
+}
+
+/* 右下角吉祥物 */
+.mascot-pill-btn,
+.mascot-collapse-btn,
+.mascot-bubble {
+  background: #fff;
+  border-color: #fff;
+  color: #4b5664;
+  box-shadow: 0 14px 30px rgba(96, 112, 134, 0.18);
+}
+
+/* 移动端 */
+@media (max-width: 960px) {
+  .topbar-inner {
+    border-radius: var(--sg-r-lg);
+    padding: 10px 12px;
+  }
+
+  .nav-tab {
+    padding: 8px 14px;
+  }
+
+  .clay-corner-btn {
+    width: 42px;
+    height: 42px;
+    top: 16px;
+  }
+
+  .clay-corner-btn--left {
+    left: 12px;
+  }
+
+  .clay-corner-btn--right {
+    right: 12px;
+  }
+
+  /* 卡片几何在 ≤960px 由文件末尾「响应式」段的 .home-stage 统一接管，此处不再重复声明 */
+
+  #view-studio,
+  #view-market {
+    padding: 16px;
+    border-radius: 24px;
+  }
+}
+
+/* ---------- 第二轮修正：顶栏 / 人物 / 气泡 / 积分卡 ---------- */
+.topbar {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  border-bottom: 0 !important;
+  padding: 14px 0 0;
+}
+
+.topbar-inner {
+  max-width: min(1120px, calc(100vw - 190px)) !important;
+  margin: 0 auto;
+}
+
+.brand-logo {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+}
+
+.brand-title {
+  color: #2c333d;
+}
+
+.nav-tab.is-active {
+  color: var(--sg-blue-deep) !important;
+}
+
+/* 人物收小，避免压住两侧卡片 */
+.home-character {
+  width: min(30%, 360px);
+  height: 72%;
+}
+
+.home-character::before {
+  top: 7%;
+  left: 58%;
+  transform: none;
+}
+
+/* 积分卡内部收紧 */
+.home-credits-display {
+  padding: clamp(6px, 1vw, 12px);
+  gap: clamp(6px, 1vw, 14px);
+  height: 100%;
+}
+
+.home-credits-summary {
+  gap: 3px;
+}
+
+.home-credits-number {
+  font-size: clamp(16px, 2.6vw, 34px);
+}
+
+.home-credits-goal {
+  margin-top: 2px;
+  font-size: 11px;
+}
+/* ---------- 覆盖 styles.css 里"黄昏半透明顶栏"那套规则（.app-shell:has(#view-home) 优先级更高） ---------- */
+.app-shell:has(#view-home.is-active) .topbar {
+  background: transparent;
+  border-bottom-color: transparent;
+  backdrop-filter: none;
+}
+
+.app-shell:has(#view-home.is-active) .brand-title {
+  color: #2c333d;
+  text-shadow: none;
+}
+
+.app-shell:has(#view-home.is-active) .brand-logo {
+  background: linear-gradient(160deg, #dbeeff, #b9dcf5);
+  border-color: #fff;
+  color: #2b6f96;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 10px rgba(124, 190, 231, 0.35);
+}
+
+.app-shell:has(#view-home.is-active) .nav-segmented::before {
+  background: transparent;
+}
+
+.app-shell:has(#view-home.is-active) .nav-tab:not(.is-active) {
+  color: var(--sg-ink-soft);
+}
+
+.app-shell:has(#view-home.is-active) .nav-tab.is-active {
+  color: var(--sg-blue-deep);
+}
+/* ---------- 第三轮：人物与气泡位置微调 ---------- */
+.home-character {
+  width: min(28%, 340px);
+  height: 70%;
+}
+
+.home-character::before {
+  top: 6%;
+  left: 62%;
+  font-size: 12px;
+  padding: 7px 14px;
+}
+
+/* 卡片插图柔化，接近浅色黏土 */
+.home-panel-art {
+  filter: saturate(0.72) brightness(1.12) drop-shadow(0 12px 20px rgba(96, 112, 134, 0.16));
+}
+/* ==========================================================================
+   实时 3D 场景层：全屏 WebGL 城市铺在内容之下
+   ========================================================================== */
+.clay-world {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+}
+
+/* 背景：Blender 渲染的黏土城市（2560×1600） */
+html,
+body {
+  background: #eef1f5;
+}
+
+.app-shell,
+.app-shell:has(#view-home.is-active) {
+  background-color: #eef1f5;
+  background-image:
+    radial-gradient(ellipse 78% 62% at 50% 44%, rgba(255, 255, 255, 0) 56%, rgba(142, 152, 174, 0.1) 100%),
+    url("./clay-scene-final.png?v=3");
+  background-size: cover, 118% auto;
+  background-position: center, center 32%;
+  background-repeat: no-repeat;
+  min-height: 100dvh;
+}
+
+.clay-world {
+  display: none !important;
+}
+
+.topbar,
+.main-container,
+.site-share {
+  position: relative;
+  z-index: 1;
+}
+
+/* 首页卡片压在 3D 场景之上，保持玻璃质感 */
+.home-stage {
+  z-index: 1;
+}
+
+/* ==========================================================================
+   第五轮：按参考图重绘首页组件
+   参考图要点：
+   1) 整屏等距黏土城市，没有留白天空带
+   2) 顶栏纯白胶囊：没有灰色轨道，活动页签是蓝色药丸，两侧各一条细分隔线
+   3) 卡片：无描边、超大圆角、磨砂半透，标题更大，箭头是白色圆钮
+   4) 卡片插图换成参考图同款白色黏土插画并铺满下半区
+   5) 人物脚下有一圈淡蓝色地环
+   ========================================================================== */
+
+/* ---------- 背景：整屏等距黏土城市 ---------- */
+.app-shell,
+.app-shell:has(#view-home.is-active) {
+  background-color: #dfe4ec;
+  background-image:
+    radial-gradient(125% 100% at 50% 36%, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.08) 62%, rgba(196, 206, 222, 0.22) 100%),
+    url("./clay-hero-city.jpg?v=1330");
+  background-size: cover;
+  background-position: center 20%;
+  background-repeat: no-repeat;
+  min-height: 100dvh;
+}
+
+/* 开场页用无人物的整屏街景（人物只属于进入后的首页） */
+.site-intro {
+  background-color: #dfe4ec;
+  background-image:
+    radial-gradient(125% 100% at 50% 36%, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.08) 62%, rgba(196, 206, 222, 0.22) 100%),
+    url("./clay-street-iso.jpg?v=1330");
+  background-size: cover;
+  background-position: center 30%;
+  background-repeat: no-repeat;
+}
+
+/* ---------- 顶栏：Soft Glass 胶囊 + 白底活动药丸 ---------- */
+.topbar {
+  padding: 18px 0 0;
+}
+
+.topbar-inner {
+  max-width: min(1130px, calc(100vw - 200px)) !important;
+  padding: 8px 10px 8px 14px;
+  gap: 14px;
+  border-radius: var(--sg-r-full);
+}
+
+.brand-logo {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #d3ebfb, #a9d2f0);
+  border-color: #fff;
+  color: var(--sg-blue-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 6px 14px rgba(124, 190, 231, 0.3);
+}
+
+.brand-title {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: var(--sg-ink);
+}
+
+/* 分段导航：轨道与药丸材质走 .sg-segmented / .sg-segmented-btn.is-active */
+.nav-segmented {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  /* 与 .sg-segmented 的轨道内边距一致，活动药丸才能贴住文字块 */
+  --nav-inset: 5px;
+  border-radius: var(--sg-r-full);
+}
+
+/* 左分隔线：紧贴品牌标题右侧，参考图里品牌与「首页」之间那道竖线 */
+.brand {
+  position: relative;
+}
+
+.brand::after {
+  content: "";
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  width: 1px;
+  height: 26px;
+  margin-left: 22px;
+  transform: translateY(-50%);
+  background: rgba(64, 74, 90, 0.2);
+  pointer-events: none;
+}
+
+/* 右分隔线：导航与头像之间 */
+.nav-segmented::before {
+  content: none;
+}
+
+.nav-segmented::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  bottom: auto;
+  right: -26px;
+  inset-inline-end: -26px;
+  width: 1px;
+  height: 28px;
+  transform: translateY(-50%);
+  translate: none;
+  background: rgba(64, 74, 90, 0.2);
+  pointer-events: none;
+}
+
+/* 活动药丸材质来自 .sg-segmented-btn.is-active；JS 滑块逻辑（宽/位移/透明度）保持不变 */
+.nav-indicator {
+  position: absolute;
+  z-index: 0;
+  top: var(--nav-inset, 5px);
+  bottom: var(--nav-inset, 5px);
+  left: 0;
+  width: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 420ms var(--sg-ease-spring),
+    width 420ms var(--sg-ease-spring),
+    opacity 220ms var(--sg-ease-out);
+}
+
+.nav-tab {
+  position: relative;
+  z-index: 1;
+  padding: 10px 26px;
+  border-radius: var(--sg-r-full);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--sg-ink);
+  background: transparent !important;
+  box-shadow: none !important;
+  transition: color var(--sg-t-base) var(--sg-ease-spring);
+}
+
+.nav-tab.is-active {
+  color: var(--sg-blue-deep) !important;
+}
+
+.profile-avatar-button {
+  width: 44px;
+  height: 44px;
+  font-weight: 700;
+  transition: transform 0.26s var(--sg-ease-spring), box-shadow var(--sg-t-base) var(--sg-ease-out);
+}
+
+.profile-avatar-button:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: var(--sg-raise-shadow);
+}
+
+.profile-avatar-button:active {
+  transform: translateY(0) scale(0.94);
+  transition-duration: 0.12s;
+}
+
+.app-shell:has(#view-home.is-active) .brand-logo {
+  background: linear-gradient(160deg, #d3ebfb, #a9d2f0);
+  border-color: #fff;
+  color: #1f6f9c;
+}
+
+.app-shell:has(#view-home.is-active) .brand-title {
+  color: #33383f;
+  text-shadow: none;
+}
+
+/* ---------- 角标按钮：更大、落在导航下方 ---------- */
+/* 材质来自 .sg-icon-btn（sg-tokens.css 首页别名接线） */
+.clay-corner-btn {
+  position: fixed;
+  top: clamp(86px, 11.5vh, 124px);
+  z-index: 45;
+  width: clamp(50px, 5.6vw, 74px);
+  height: clamp(50px, 5.6vw, 74px);
+  padding: 0;
+  transition: transform 0.3s var(--sg-ease-spring), box-shadow var(--sg-t-base) var(--sg-ease-out),
+    background var(--sg-t-base) var(--sg-ease-out);
+}
+
+.clay-corner-btn svg {
+  width: clamp(22px, 2.4vw, 32px);
+  height: clamp(22px, 2.4vw, 32px);
+}
+
+.clay-corner-btn--left {
+  left: clamp(16px, 2.8vw, 40px);
+}
+
+.clay-corner-btn--right {
+  right: clamp(16px, 2.8vw, 40px);
+}
+
+.clay-corner-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+}
+
+.clay-corner-btn:active {
+  transform: translateY(-1px) scale(0.93);
+  transition-duration: 0.12s;
+}
+
+/* ---------- 首页卡片 ---------- */
+/* 顶栏在 Soft Glass 体系下变高了，舞台改为精确占满剩余高度，避免出现纵向滚动条 */
+.app-shell:has(#view-home.is-active) .main-container,
+.app-shell:has(#view-home.is-active) #view-home {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.app-shell:has(#view-home.is-active) .home-stage {
+  height: 100%;
+  min-height: 0;
+}
+
+/* 手感：悬浮抬起、按压回弹，弹簧曲线 */
+.home-panel {
+  transition: transform 0.52s var(--sg-ease-spring);
+  will-change: transform;
+}
+
+.home-panel:hover {
+  transform: translateY(-6px);
+}
+
+.home-panel:active {
+  transform: translateY(-2px);
+  transition-duration: 0.16s;
+}
+
+.main-container:has(> #view-home.is-active) {
+  max-width: none;
+  padding-inline: clamp(16px, 6vw, 88px);
+  padding-bottom: 0;
+}
+
+.home-stage {
+  --scene-perspective: clamp(1000px, 118vw, 1700px);
+  --card-edge-x: 0.5%;
+  --card-edge-y: 11%;
+  --card-size-x: 31%;
+  --card-size-y: 36%;
+  --card-open-scale: 1.1;
+  --card-padding: clamp(16px, 2.1vw, 30px);
+  --card-inner-padding: var(--card-padding);
+  min-height: clamp(540px, calc(100dvh - 96px), 900px);
+}
+
+/* 四张卡片统一收掉右侧内边距，插图才能铺满参考图里的卡宽 */
+.home-stage .home-panel {
+  --card-inner-padding: var(--card-padding);
+}
+
+/* ---------- 玻璃拟态面板 ---------- */
+/* 卡面材质 = .sg-card--glass（sg-tokens.css 首页别名接线）。
+   这里只补卡内几何与状态过渡；.sg-card--glass 已显式 filter:none，
+   否则 backdrop-filter 会被自身 filter 吃掉（只剩半透、没有磨砂）。 */
+.home-panel-surface {
+  padding-bottom: clamp(8px, 0.8vw, 12px);
+  border-radius: var(--sg-r-xl);
+  transition:
+    background-color var(--card-duration) var(--sg-ease-spring),
+    box-shadow var(--card-duration) var(--sg-ease-spring),
+    border-color var(--card-duration) var(--sg-ease-spring);
+}
+
+/* 焦点卡片：玻璃更通透、投影更深 */
+.home-panel.is-raised .home-panel-surface {
+  background-color: rgba(250, 252, 255, 0.66);
+  border-color: rgba(255, 255, 255, 0.8);
+  box-shadow: var(--sg-bevel), 0 44px 82px -24px rgba(74, 92, 118, 0.42);
+}
+
+/* 非焦点卡片用一层奶白纱幕代替失焦模糊，保持玻璃通透 */
+.home-stage:has(.home-panel.is-raised) .home-panel:not(.is-raised) .home-panel-surface {
+  background-color: rgba(244, 248, 253, 0.72);
+}
+
+.home-panel-title {
+  color: var(--sg-ink);
+  font-size: clamp(20px, 2.45vw, 35px);
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  line-height: 1.14;
+  transition: color 0.24s ease;
+}
+
+.home-panel:hover .home-panel-title,
+.home-panel.is-raised .home-panel-title {
+  color: #23282f;
+}
+
+.home-panel-desc {
+  color: var(--sg-muted);
+  font-size: clamp(12px, 1.18vw, 17px);
+  line-height: 1.4;
+  letter-spacing: 0.1px;
+}
+
+/* 材质来自 .sg-icon-btn（圆钮外凸 + 弹簧抬起） */
+.home-panel-arrow {
+  width: clamp(38px, 3.6vw, 54px);
+  height: auto;
+  font-size: clamp(15px, 1.6vw, 22px);
+  transition: transform 0.32s var(--sg-ease-spring), background var(--sg-t-base) var(--sg-ease-out),
+    color var(--sg-t-base) var(--sg-ease-out), box-shadow var(--sg-t-base) var(--sg-ease-out);
+}
+
+.home-panel:hover .home-panel-arrow,
+.home-panel.is-raised .home-panel-arrow {
+  transform: translateY(-2px) scale(1.07);
+  background: var(--sg-blue-fill);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    4px 4px 10px var(--sg-umbra),
+    -3px -3px 8px var(--sg-lux);
+}
+
+.home-panel:active .home-panel-arrow {
+  transform: translateY(0) scale(0.92);
+  transition-duration: 0.12s;
+}
+
+/* 插图：铺满卡片下半区，白底与卡片底色相乘以消除白色方块 */
+.home-panel-art {
+  align-self: end;
+  justify-self: center;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  transform: scale(1.08);
+  transform-origin: center bottom;
+  transition: transform 0.55s cubic-bezier(0.34, 0, 0.35, 1);
+}
+
+.home-panel:hover .home-panel-art,
+.home-panel.is-raised .home-panel-art {
+  transform: scale(1.14);
+}
+
+/* ---------- 人物与地环 ---------- */
+/* 人物已烘焙进背景图，不再渲染 3D 模型 */
+.home-character {
+  display: none;
+}
+
+.home-character::before {
+  content: none;
+}
+
+/* 脚下淡蓝色地环 */
+.home-character::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 1%;
+  width: 58%;
+  aspect-ratio: 1 / 0.4;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.92) 44%,
+    rgba(178, 219, 244, 0.72) 60%,
+    rgba(178, 219, 244, 0) 72%
+  );
+  box-shadow: 0 0 26px rgba(170, 212, 238, 0.42);
+  pointer-events: none;
+}
+
+/* 对话气泡 */
+.home-character-bubble {
+  position: absolute;
+  z-index: 3;
+  left: 52%;
+  top: 2%;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  background: #fff;
+  color: #3f4650;
+  font: 700 19px/1 var(--font-sans);
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  box-shadow: 0 16px 32px rgba(110, 122, 148, 0.22), inset 0 1px 0 #fff;
+  pointer-events: none;
+  animation: zima-bubble-float 3.8s ease-in-out infinite;
+}
+
+.home-character-bubble::after {
+  content: "";
+  position: absolute;
+  left: 20px;
+  bottom: -7px;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: #fff;
+  transform: rotate(45deg);
+  box-shadow: 2px 3px 8px rgba(110, 122, 148, 0.1);
+}
+
+.home-character-heart {
+  color: var(--sg-blue);
+  font-style: normal;
+  font-size: 21px;
+  line-height: 1;
+}
+
+@keyframes zima-bubble-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* ---------- 积分卡：金币 + 数值 + 进度条 ---------- */
+/* 外框 = .sg-well（卡内内凹井），排布沿用原 grid-template-areas */
+.home-credits-display {
+  display: grid;
+  grid-template-columns: clamp(92px, 10.6vw, 158px) minmax(0, 1fr);
+  --credits-art-col: clamp(92px, 10.6vw, 158px);
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "art balance"
+    "progress progress";
+  align-items: center;
+  column-gap: clamp(10px, 1.4vw, 20px);
+  row-gap: clamp(8px, 1vw, 14px);
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  /* .sg-well 的内边距在卡片里略宽，按卡宽容差收紧 */
+  padding: clamp(8px, 1vw, 14px);
+  overflow: hidden;
+}
+
+.home-credits-display > .home-panel-art {
+  grid-area: art;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+  justify-self: center;
+}
+
+.home-credits-summary {
+  grid-area: balance;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  align-content: center;
+  align-items: center;
+  column-gap: clamp(6px, 0.8vw, 12px);
+  row-gap: 2px;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.home-credits-label {
+  grid-area: 1 / 1 / 2 / 2;
+  color: var(--sg-ink-soft);
+  font-size: clamp(11px, 1.15vw, 16px);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* 材质来自 .sg-badge--blue */
+.home-credits-plan {
+  grid-area: 1 / 2 / 2 / 3;
+  justify-self: end;
+  margin-top: 0;
+  padding: 3px 10px;
+  font-size: clamp(10px, 0.9vw, 13px);
+  white-space: nowrap;
+}
+
+.home-credits-number {
+  grid-area: 2 / 1 / 3 / 3;
+  color: var(--sg-ink);
+  font-size: clamp(24px, 2.9vw, 40px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.04;
+}
+
+/* 进度组 = .sg-progress；凹井里再垫一层外凸药丸，轨道/填充才有层次 */
+.home-credits-progress {
+  grid-area: progress;
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1vw, 14px);
+  min-width: 0;
+  padding: 6px 14px;
+  border-radius: var(--sg-r-full);
+  background: var(--sg-bg-raise);
+  box-shadow: var(--sg-raise-shadow-sm);
+}
+
+/* 材质/排版来自 .sg-badge */
+.home-credits-level {
+  flex: 0 0 auto;
+  justify-self: start;
+  align-self: center;
+  margin-top: 0;
+  color: var(--sg-ink-soft);
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+/* 轨道 = .sg-progress-track（内凹） */
+.home-credits-meter {
+  flex: 1 1 auto;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 10px;
+  margin-top: 0;
+}
+
+.home-credits-meter-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+}
+
+.home-credits-goal {
+  flex: 0 0 auto;
+  justify-self: end;
+  margin-top: 0;
+  color: var(--sg-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 960px) {
+  .home-stage {
+    --card-edge-x: 2%;
+    --card-edge-y: 8%;
+    --card-size-x: 34%;
+    --card-size-y: 34%;
+    min-height: clamp(460px, calc(100dvh - 92px), 780px);
+  }
+
+  .home-panel-title {
+    font-size: clamp(17px, 2.55vw, 25px);
+  }
+
+  .home-credits-display {
+    grid-template-columns: clamp(68px, 9.5vw, 108px) minmax(0, 1fr);
+  }
+
+  .home-credits-summary {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+  }
+
+  .home-credits-label {
+    grid-area: 1 / 1 / 2 / 2;
+  }
+
+  .home-credits-number {
+    grid-area: 2 / 1 / 3 / 2;
+    font-size: clamp(22px, 2.7vw, 34px);
+  }
+
+  .home-credits-plan {
+    grid-area: 3 / 1 / 4 / 2;
+    justify-self: start;
+    margin-top: 4px;
+  }
+
+  .home-character {
+    width: min(24%, 260px);
+    height: 64%;
+  }
+
+  .home-character-bubble {
+    left: 46%;
+    font-size: 15px;
+    padding: 9px 16px;
+  }
+
+  .nav-tab {
+    padding: 8px 16px;
+    font-size: 15px;
+  }
+
+  .brand-title {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 860px) {
+  .topbar-inner {
+    max-width: calc(100vw - 112px) !important;
+    padding: 6px 8px 6px 10px;
+    gap: 8px;
+  }
+
+  .brand-title {
+    display: none;
+  }
+
+  .nav-segmented::before,
+  .nav-segmented::after {
+    display: none;
+  }
+
+  .profile-avatar-button {
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 620px) {
+  .home-stage {
+    --card-edge-x: 3%;
+    --card-edge-y: 5%;
+    --card-size-x: 40%;
+    --card-size-y: 32%;
+  }
+
+  .home-character {
+    width: 22%;
+    height: 56%;
+  }
+
+  .home-character-bubble {
+    left: 42%;
+    font-size: 13px;
+    padding: 7px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-character-bubble {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   首页收尾覆盖层（SG 迁移后修补）
+   --------------------------------------------------------------------------
+   styles.css 里还留着一套「首页深色玻璃」的旧覆盖（rgb(26 22 38 / .36) 轨道、
+   白字标签、20% 透白头像），与 Soft Glass 的浅色体系冲突，这里按同等特异性
+   在其后覆盖；另补回迁移时被删掉的两处材质（进度填充渐变、头像渐变）。
+   ========================================================================== */
+
+.app-shell:has(#view-home.is-active) .nav-segmented {
+  background: var(--sg-bg-sink);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: var(--sg-sink-shadow-sm);
+}
+
+.app-shell:has(#view-home.is-active) .nav-tab:not(.is-active) {
+  color: var(--sg-ink-soft);
+}
+
+.app-shell:has(#view-home.is-active) .nav-tab.is-active {
+  color: var(--sg-blue-deep);
+}
+
+.app-shell:has(#view-home.is-active) .profile-avatar-button {
+  background: linear-gradient(160deg, #eaf5ff, #cfe6f7);
+  border: 2px solid #ffffff;
+  color: var(--sg-blue-deep);
+  box-shadow: var(--sg-raise-shadow-sm);
+}
+
+/* 进度条：轨道外凸药丸 + 内层填充渐变（迁移时填充的 background 丢失） */
+.home-credits-meter-fill {
+  background: linear-gradient(90deg, #a7d9f4, #6cb6e4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: width 0.6s var(--sg-ease-out);
+}
+
+/* ==========================================================================
+   竖屏手机适配（≤640px）：单行顶栏 + 首页卡片纵向堆叠
+   ========================================================================== */
+@media (max-width: 640px) {
+  /* 角落悬浮钮与头像/导航功能重复，竖屏让位 */
+  .clay-corner-btn {
+    display: none;
+  }
+
+  /* 顶栏压回单行胶囊（覆盖 styles.css ≤600px 的双行布局） */
+  .topbar {
+    padding: 10px 0 0;
+  }
+
+  .topbar-inner {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "brand nav profile";
+    max-width: calc(100vw - 16px) !important;
+    padding: 5px 6px 5px 8px;
+    gap: 6px;
+  }
+
+  .brand-logo {
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    border-radius: 10px;
+  }
+
+  .nav-segmented {
+    justify-self: center;
+    padding: 4px;
+    /* 与轨道内边距同步，滑块才贴得住活动页签 */
+    --nav-inset: 4px;
+  }
+
+  .nav-tab {
+    padding: 6px 9px;
+    font-size: 12.5px;
+  }
+
+  .profile-avatar-button {
+    width: 32px;
+    height: 32px;
+  }
+
+  /* 首页：四角绝对定位改为纵向卡片流 */
+  .home-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 0;
+    padding: 4px 14px 18px;
+  }
+
+  .home-panel,
+  .home-panel:is(.home-panel--top-left, .home-panel--top-right, .home-panel--bottom-left, .home-panel--bottom-right) {
+    position: static;
+    inset: auto;
+    width: 100%;
+    height: auto;
+  }
+
+  .home-panel-surface,
+  .home-panel--top-right .home-panel-surface,
+  .home-panel--bottom-right .home-panel-surface {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: var(--sg-r-lg);
+  }
+
+  .home-panel-heading {
+    flex: 1;
+    align-items: center;
+  }
+
+  .home-panel-art {
+    display: none;
+  }
+
+  .home-panel-title {
+    font-size: 16px;
+  }
+
+  .home-panel-desc {
+    font-size: 11.5px;
+  }
+
+  .home-panel-arrow {
+    width: 34px;
+    font-size: 14px;
+  }
+
+  /* 积分卡：摘要行 + 进度条行 */
+  #home-credits .home-panel-surface {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .home-credits-display {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 14px;
+    padding: 10px 12px;
+  }
+
+  .home-credits-progress {
+    flex: 1 1 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .home-credits-meter {
+    flex: 1;
+    margin-top: 0;
+  }
+
+  .home-credits-goal {
+    margin-top: 0;
+  }
+
+  /* 吉祥物悬浮层在手机端遮挡内容，让位 */
+  .mascot-root {
+    display: none;
+  }
+}

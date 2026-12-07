@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237cbee7'/%3E%3Ctext x='16' y='23' font-size='19' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EZ%3C/text%3E%3C/svg%3E">
+  <title>VibeSlides × Alipay｜AI HTML 课件工坊与智能收款平台</title>
+  <script>
+    if (!new URLSearchParams(location.search).get("out_trade_no")) {
+      document.documentElement.classList.add("intro-pending");
+    }
+  </script>
+  <link rel="stylesheet" href="./styles.css?v=1338" />
+  <link rel="stylesheet" href="./home.css?v=1338" />
+  <!-- Soft Glass 材质层：与 ui-lab 共用同一份配方（首页别名在文件末尾接线） -->
+  <link rel="stylesheet" href="./sg-tokens.css?v=1338" />
+  <link rel="stylesheet" href="./theme-clay.css?v=1338" />
+  <!-- Soft Glass 视图接线层：工坊 / 探索空间 / 弹窗的材质覆盖（只动材质，不动布局） -->
+  <link rel="stylesheet" href="./sg-views.css?v=1338" />
+  <!-- 页面布局层：区块组织 / 视觉节奏 / 响应式降列 -->
+  <link rel="stylesheet" href="./sg-layout.css?v=1338" />
+  <script type="importmap">
+    {"imports": {"three": "/vendor/three/three.module.js"}}
+  </script>
+</head>
+<body>
+  <dialog id="site-intro" class="site-intro" aria-label="Zima-Pay 开场动画">
+    <div class="intro-actor" aria-hidden="true" hidden>
+      <canvas width="320" height="320" hidden></canvas>
+      <img src="./zima-standing.webp" alt="" width="152" height="240" />
+    </div>
+    <h1 class="intro-title">Zima-Pay</h1>
+    <button type="button" class="intro-continue" aria-label="进入课件工坊" autofocus>
+      <span class="intro-hint" aria-hidden="true">点击任意处进入</span>
+    </button>
+  </dialog>
+
+  <!-- Hidden container for safe DOM form submission of Alipay paymentHtml -->
+  <div id="alipay-form-mount" class="sr-only" aria-hidden="true"></div>
+
+  <canvas id="clay-world" class="clay-world" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <button type="button" id="btn-clay-menu" class="clay-corner-btn clay-corner-btn--left" aria-label="打开个人空间菜单">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+      </svg>
+    </button>
+    <button type="button" id="btn-clay-home" class="clay-corner-btn clay-corner-btn--right" aria-label="回到 3D 主页">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="7.5" stroke="currentColor" stroke-width="1.8" />
+        <circle cx="12" cy="12" r="2.6" stroke="currentColor" stroke-width="1.8" />
+        <path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </svg>
+    </button>
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="4" width="20" height="14" rx="3" stroke="currentColor" stroke-width="1.8" />
+              <path d="M7 9.5L10.5 12L7 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M12.5 14H17" stroke="var(--primary-ink)" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M8 20.5H16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </div>
+          <span class="brand-title">AI 课件生成工坊</span>
+        </div>
+
+        <nav class="nav-segmented" role="tablist" aria-label="主功能视图切换">
+          <button type="button" class="nav-tab is-active" id="tab-home" data-view="home" role="tab" aria-selected="true" aria-controls="view-home">
+            <span class="nav-tab-label">首页</span>
+          </button>
+          <button type="button" class="nav-tab" id="tab-studio" data-view="studio" role="tab" aria-selected="false" aria-controls="view-studio" tabindex="-1">
+            <span class="nav-tab-label">AI 课件工坊</span>
+          </button>
+          <button type="button" class="nav-tab" id="tab-market" data-view="market" role="tab" aria-selected="false" aria-controls="view-market" tabindex="-1">
+            <span class="nav-tab-label">探索空间</span>
+          </button>
+        </nav>
+
+        <button type="button" id="btn-open-profile" class="profile-avatar-button" aria-label="个人空间" aria-haspopup="dialog" aria-controls="profile-dialog" title="个人空间">
+          <span id="profile-avatar" aria-hidden="true">我</span>
+        </button>
+      </div>
+    </header>
+
+    <section id="site-share" class="site-share hidden" aria-label="本机公网分享">
+      <div class="site-share-inner">
+        <strong>公网分享</strong>
+        <span id="site-share-status" class="muted-text" role="status"></span>
+        <input id="site-share-url" class="input hidden" type="url" aria-label="临时公网网址" readonly />
+        <button type="button" id="site-share-copy" class="btn btn-secondary btn-sm hidden">复制网址</button>
+        <button type="button" id="site-share-toggle" class="btn btn-ghost btn-sm"></button>
+      </div>
+    </section>
+
+    <!-- Return URL verification banner -->
+    <div id="return-verify-banner" class="toast-banner hidden" role="status" aria-live="polite"></div>
+
+    <!-- Main Workspace -->
+    <main class="main-container">
+      <!-- ==================== VIEW 0: 3D ZIMA HOME DASHBOARD ==================== -->
+      <section id="view-home" class="view-panel is-active" role="tabpanel" aria-labelledby="tab-home" tabindex="-1">
+        <div class="home-stage" id="home-stage">
+          <div class="home-world">
+            <button type="button" id="home-workflow" class="home-panel home-panel--top-left" aria-labelledby="home-workflow-title" aria-describedby="home-workflow-desc" aria-controls="view-studio">
+              <span class="home-panel-surface">
+                <span class="home-panel-heading">
+                  <span class="home-panel-copy">
+                    <strong id="home-workflow-title" class="home-panel-title">HTML 工作流</strong>
+                    <span id="home-workflow-desc" class="home-panel-desc">可视化编排 · 一键生成课件网页</span>
+                  </span>
+                  <span class="home-panel-arrow" aria-hidden="true">→</span>
+                </span>
+                <img class="home-panel-art" src="./zima-art-workflow.png?v=1338" alt="" decoding="async" />
+              </span>
+            </button>
+            <button type="button" id="home-profile" class="home-panel home-panel--top-right" aria-labelledby="home-profile-title" aria-describedby="home-profile-desc" aria-haspopup="dialog" aria-controls="profile-dialog">
+              <span class="home-panel-surface">
+                <span class="home-panel-heading">
+                  <span class="home-panel-copy">
+                    <strong id="home-profile-title" class="home-panel-title">个人中心</strong>
+                    <span id="home-profile-desc" class="home-panel-desc">管理账号信息 · 个性化设置</span>
+                  </span>
+                  <span class="home-panel-arrow" aria-hidden="true">→</span>
+                </span>
+                <img class="home-panel-art" src="./zima-art-profile.png?v=1338" alt="" decoding="async" />
+              </span>
+            </button>
+            <button type="button" id="home-credits" class="home-panel home-panel--bottom-left" aria-labelledby="home-credits-title" aria-describedby="home-credits-desc home-credits-summary" aria-haspopup="dialog" aria-controls="profile-dialog">
+              <span class="home-panel-surface">
+                <span class="home-panel-heading">
+                  <span class="home-panel-copy">
+                    <strong id="home-credits-title" class="home-panel-title">积分显示</strong>
+                    <span id="home-credits-desc" class="home-panel-desc">查看积分余额 · 完成任务获取更多</span>
+                  </span>
+                  <span class="home-panel-arrow" aria-hidden="true">→</span>
+                </span>
+                <span class="home-credits-display">
+                  <img class="home-panel-art" src="./zima-art-credits.png?v=1338" alt="" decoding="async" />
+                  <span id="home-credits-summary" class="home-credits-summary">
+                    <span class="home-credits-label">当前积分</span>
+                    <strong id="home-credits-balance" class="home-credits-number">—</strong>
+                    <span id="home-credits-plan" class="home-credits-plan hidden"></span>
+                  </span>
+                  <span class="home-credits-progress">
+                    <span id="home-credits-level" class="home-credits-level">LV.1</span>
+                    <span class="home-credits-meter"><span id="home-credits-meter-fill" class="home-credits-meter-fill"></span></span>
+                    <span id="home-credits-goal" class="home-credits-goal">— / 5,000</span>
+                  </span>
+                </span>
+              </span>
+            </button>
+            <button type="button" id="home-api" class="home-panel home-panel--bottom-right" aria-labelledby="home-api-title" aria-describedby="home-api-desc" aria-controls="view-market">
+              <span class="home-panel-surface">
+                <span class="home-panel-heading">
+                  <span class="home-panel-copy">
+                    <strong id="home-api-title" class="home-panel-title">交易平台</strong>
+                    <span id="home-api-desc" class="home-panel-desc">发布与购买 HTML 课件 · 安全高效</span>
+                  </span>
+                  <span class="home-panel-arrow" aria-hidden="true">→</span>
+                </span>
+                <img class="home-panel-art" src="./zima-art-api.png?v=1338" alt="" decoding="async" />
+              </span>
+            </button>
+          </div>
+          <div class="home-brand">
+            <span class="home-brand-eyebrow">AI · 教育 · 交互式创作</span>
+            <h1 class="home-brand-title">ZIMA</h1>
+            <p class="home-brand-sub">一句话生成可授课的 HTML 课件，支持 3D 几何可视化、物理模拟与互动游戏，做完即可上架交易。</p>
+            <ul class="home-brand-points">
+              <li>AI 生成课件</li>
+              <li>3D 几何</li>
+              <li>互动游戏</li>
+              <li>作品交易</li>
+            </ul>
+          </div>
+          <div class="home-character" role="img" aria-label="齐马娘 3D 人物">
+            <span class="home-character-bubble" aria-hidden="true">zima<i class="home-character-heart">♥</i></span>
+            <img class="home-character-fallback" src="./zima-standing.webp?v=1338" alt="" width="152" height="240" />
+            <canvas class="home-model" aria-hidden="true"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 1: AI SLIDES STUDIO ==================== -->
+      <section id="view-studio" class="view-panel" role="tabpanel" aria-labelledby="tab-studio" tabindex="-1">
+        <div class="studio-split">
+          <!-- Left: Generation chat -->
+          <div class="card studio-chat-card">
+            <div class="studio-zone">
+              <span class="studio-zone__index">01</span>
+              <span class="studio-zone__title">创作区</span>
+              <span class="studio-zone__hint">下发给模型的需求与互动模块挂载</span>
+            </div>
+            <div class="card-header">
+              <div class="preview-toolbar">
+                <button type="button" class="btn btn-ghost btn-sm" data-return-home>← 返回主页</button>
+                <h2 class="card-title">课件对话</h2>
+              </div>
+              <span id="studio-codex-source" class="muted-text hidden">Codex · GPT-6.2 Sol</span>
+            </div>
+
+            <div id="studio-messages" class="studio-messages" role="log" aria-label="课件对话">
+              <p class="studio-message studio-message--assistant">你想做什么课件？可点选下方「六大教学方向」挂载互动页，或直接发送主题要求。</p>
+            </div>
+
+            <form id="generate-slide-form" class="studio-composer">
+              <div class="studio-zone studio-zone--sub">
+                <span class="studio-zone__index">02</span>
+                <span class="studio-zone__title">工具区</span>
+                <span class="studio-zone__hint">六大互动模块，按需挂载到本次课件</span>
+              </div>
+              <div class="studio-modules-panel" id="studio-modules-panel" aria-label="六大功能方向快捷选择">
+                <div class="studio-modules-head">
+                  <span class="studio-modules-title">六大功能方向 · 快捷挂载</span>
+                  <div class="studio-modules-tools">
+                    <button type="button" id="btn-fill-module-prompt" class="btn-link-xs">填入示范提示词</button>
+                    <button type="button" id="btn-clear-modules" class="btn-link-xs hidden">清空已选</button>
+                  </div>
+                </div>
+
+                <div id="studio-module-chips" class="studio-chips-grid" role="group" aria-label="互动教学模块多选">
+                  <button type="button" class="module-chip" data-module-chip="history" aria-pressed="false">
+                    <span class="module-chip-code">01</span>
+                    <span>与古人对话</span>
+                  </button>
+                  <button type="button" class="module-chip" data-module-chip="video" aria-pressed="false">
+                    <span class="module-chip-code">02</span>
+                    <span>教学视频定制</span>
+                  </button>
+                  <button type="button" class="module-chip" data-module-chip="math3d" aria-pressed="false">
+                    <span class="module-chip-code">03</span>
+                    <span>数学三维可视化</span>
+                  </button>
+                  <button type="button" class="module-chip" data-module-chip="physics" aria-pressed="false">
+                    <span class="module-chip-code">04</span>
+                    <span>物理动态模拟</span>
+                  </button>
+                  <button type="button" class="module-chip" data-module-chip="biology" aria-pressed="false">
+                    <span class="module-chip-code">05</span>
+                    <span>生物可视化</span>
+                  </button>
+                  <button type="button" class="module-chip" data-module-chip="vocab" aria-pressed="false">
+                    <span class="module-chip-code">06</span>
+                    <span>英语单词竞技</span>
+                  </button>
+                </div>
+
+                <!-- 01 与古人对话专属折叠配置区：5 位人物 + 本地立绘图片导入四态 -->
+                <div id="studio-history-drawer" class="module-drawer hidden" aria-label="与古人对话人物与立绘设置">
+                  <div class="module-drawer-row">
+                    <label class="module-drawer-label" for="studio-figure-select">对话人物</label>
+                    <select id="studio-figure-select" class="select select--compact">
+                      <option value="wang-zhihuan" selected>王之涣 · 盛唐边塞诗人（《登鹳雀楼》《凉州词》）</option>
+                      <option value="confucius">孔子 · 春秋鲁国（《论语》）</option>
+                      <option value="sima-qian">司马迁 · 西汉史家（《史记》）</option>
+                      <option value="li-bai">李白 · 唐代诗人（《将进酒》《静夜思》）</option>
+                      <option value="su-shi">苏轼 · 北宋文学家（《赤壁赋》《水调歌头》）</option>
+                    </select>
+                  </div>
+
+                  <div class="portrait-upload-card" id="studio-portrait-card">
+                    <input type="file" id="studio-portrait-input" accept="image/png,image/jpeg,image/webp,image/gif" class="sr-only" />
+                    <!-- Empty State -->
+                    <div id="portrait-state-empty" class="portrait-state-row">
+                      <span class="muted-text">默认启用 2.5D 动态古风立绘，也可导入人物/文物图</span>
+                      <label for="studio-portrait-input" class="btn btn-ghost btn-xs portrait-upload-trigger">导入本地图片</label>
+                    </div>
+                    <!-- Loading State -->
+                    <div id="portrait-state-loading" class="portrait-state-row hidden" role="status">
+                      <span class="muted-text">正在压缩处理立绘图片…</span>
+                    </div>
+                    <!-- Normal Preview State -->
+                    <div id="portrait-state-preview" class="portrait-preview-row hidden">
+                      <img id="studio-portrait-thumb" class="portrait-thumb" src="" alt="已选自定义古人立绘预览" />
+                      <div class="portrait-meta">
+                        <div id="studio-portrait-name" class="portrait-filename">已导入自定义立绘</div>
+                        <div id="studio-portrait-info" class="muted-text">将嵌入单文件课件</div>
+                      </div>
+                      <button type="button" id="btn-clear-portrait" class="btn btn-ghost btn-xs">清除</button>
+                    </div>
+                    <!-- Error State -->
+                    <div id="portrait-state-error" class="portrait-error-row hidden" role="alert">
+                      <span id="studio-portrait-error-msg">图片格式或大小不符合要求</span>
+                      <label for="studio-portrait-input" class="btn btn-ghost btn-xs portrait-upload-trigger">重选</label>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 04 物理 / 05 生物默认子场景选择区 -->
+                <div id="studio-stem-drawer" class="module-drawer hidden" aria-label="理科实验默认场景设置">
+                  <div id="studio-physics-row" class="module-drawer-row hidden">
+                    <label class="module-drawer-label" for="studio-physics-select">物理场景</label>
+                    <select id="studio-physics-select" class="select select--compact">
+                      <option value="magnetism" selected>磁场与通电螺线管（高对比磁感线）</option>
+                      <option value="wave">机械波传播与干涉反射</option>
+                      <option value="conveyor">传送带滑块动力学与 v-t 图</option>
+                      <option value="incline">斜面运动受力正交分解</option>
+                    </select>
+                  </div>
+                  <div id="studio-biology-row" class="module-drawer-row hidden">
+                    <label class="module-drawer-label" for="studio-biology-select">生物模型</label>
+                    <select id="studio-biology-select" class="select select--compact">
+                      <option value="heart" selected>人体心脏搏动与血液双循环</option>
+                      <option value="alveoli">肺泡与毛细血管气体交换</option>
+                      <option value="nephron">肾单位滤过与重吸收</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <label class="sr-only" for="input-topic">课件需求</label>
+              <textarea
+                id="input-topic"
+                name="prompt"
+                class="textarea"
+                rows="3"
+                required
+                minlength="2"
+                maxlength="2000"
+                placeholder="例如：制作 5 页《登鹳雀楼》课件并与王之涣对话，或点击上方芯片一键填入示范提示词"
+              ></textarea>
+
+              <div class="studio-composer-actions">
+                <span id="studio-credit-cost" class="muted-text">每次消耗 1 点额度</span>
+                <button type="submit" id="btn-generate-slide" class="btn btn-primary">发送并生成</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right: 16:9 Live Stage Preview -->
+          <div class="card studio-preview-card">
+            <div class="studio-zone">
+              <span class="studio-zone__index">03</span>
+              <span class="studio-zone__title">预览区</span>
+              <span class="studio-zone__hint">逐页生成的课件在这里实时呈现</span>
+            </div>
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">实时预览</h2>
+                <p class="card-desc" id="active-deck-meta">发送消息后，课件会在这里生成</p>
+              </div>
+              <div class="preview-toolbar">
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-open-deck-tab" disabled>全屏新窗</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-download-deck" disabled>下载 .html</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-open-publish-modal" disabled>定价上架</button>
+              </div>
+            </div>
+
+            <!-- 16:9 Stage Frame -->
+            <div class="stage-frame-wrap" id="stage-frame-wrap">
+              <div class="state-box state-empty" id="stage-placeholder">
+                发送课件主题后，即可在这里预览。
+              </div>
+              <iframe
+                id="slide-preview-iframe"
+                class="stage-iframe hidden"
+                title="课件 16:9 舞台预览"
+                sandbox="allow-scripts allow-same-origin"
+              ></iframe>
+              <div id="stage-generation-status" class="stage-generation-status hidden" role="status">正在生成课件…</div>
+            </div>
+
+            <details id="studio-deck-history" class="studio-deck-history hidden">
+              <summary>课件列表</summary>
+              <div id="studio-deck-list" class="deck-pills-bar">
+                <span class="muted-text">正在加载课件…</span>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: MARKETPLACE & ALIPAY CONSOLE ==================== -->
+      <section id="view-market" class="view-panel" role="tabpanel" aria-labelledby="tab-market">
+        <div class="section-header">
+          <div>
+            <h1 class="page-title">探索空间</h1>
+            <p class="page-subtitle">
+              老师做出来的课件在这里上架与交换：先试看前 2 页真实内容，付费买断后可下载完整单文件课件，创作者自动分账 90%。
+            </p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-ghost" data-return-home>← 返回主页</button>
+            <button type="button" class="btn btn-ghost" id="btn-refresh-market">刷新课件与订单</button>
+          </div>
+        </div>
+
+        <div id="market-error-banner" class="inline-alert inline-alert--error hidden" role="alert"></div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">课件风格预览</h2>
+            <div id="plugin-slots-strip" class="plugin-slots-strip"></div>
+          </div>
+          <div id="styles-container" class="styles-grid">
+            <div class="state-box state-loading">正在加载风格样卡…</div>
+          </div>
+        </div>
+
+        <!-- Teacher Listings Marketplace -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">教师精选 HTML 课件（覆盖六大核心教学方向）</h2>
+              <p class="card-desc">支持先试看前 2 页真实内容，免费体验课可直接完整打开，付费课通过支付宝买断后解锁完整零依赖单文件下载。</p>
+            </div>
+            <div id="market-category-pills" class="market-filter-pills" role="group" aria-label="按教学方向筛选课件">
+              <button type="button" class="filter-pill is-active" data-market-filter="all">全部精选</button>
+              <button type="button" class="filter-pill" data-market-filter="01">01 古人对话</button>
+              <button type="button" class="filter-pill" data-market-filter="02">02 教学视频</button>
+              <button type="button" class="filter-pill" data-market-filter="03">03 数学三维</button>
+              <button type="button" class="filter-pill" data-market-filter="04">04 物理模拟</button>
+              <button type="button" class="filter-pill" data-market-filter="05">05 生物可视</button>
+              <button type="button" class="filter-pill" data-market-filter="06">06 单词竞技</button>
+              <button type="button" class="filter-pill" data-market-filter="free">免费体验</button>
+            </div>
+          </div>
+          <div id="listings-grid" class="cards-grid-3">
+            <div class="state-box state-loading">正在加载教师课件商品...</div>
+          </div>
+        </div>
+
+        <!-- Orders & Alipay Smart Collection Audit Console -->
+        <details class="market-console">
+          <summary><span class="market-console__tag">开发者调试</span>订单生命周期与智能收款审计台</summary>
+          <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">审计操作</h3>
+              <p class="card-desc">可对任意订单实测 <code>trade.query</code> 主动查单、<code>trade.refund</code> 幂等退款、<code>refund.query</code> 与 <code>trade.close</code> 关单。</p>
+            </div>
+            <div class="header-actions">
+              <label class="toggle-inline">
+                <input type="checkbox" id="filter-my-orders" />
+                <span>仅看当前教师订单</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="orders-container">
+            <div class="state-box state-loading">正在加载订单列表...</div>
+          </div>
+          </div>
+        </details>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="profile-dialog" class="modal-card profile-dialog" aria-labelledby="profile-title">
+    <div class="modal-header">
+      <div class="modal-header-lead">
+        <button type="button" id="btn-profile-back" class="btn-icon profile-back-btn" aria-label="关闭个人空间并返回" title="关闭并返回首页">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <h2 id="profile-title" class="modal-title">个人空间</h2>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="btn-icon" aria-label="关闭个人空间">✕</button>
+      </form>
+    </div>
+    <nav class="profile-rail" aria-label="个人空间分区导航">
+      <span class="profile-rail__title">分区导航</span>
+      <a class="profile-rail__link" href="#profile-account-section">账号与额度</a>
+      <a class="profile-rail__link" href="#profile-auth-details">登录与注册</a>
+      <a class="profile-rail__link" href="#profile-api-section">模型接口</a>
+      <a class="profile-rail__link" href="#profile-recharge-section">充值与会员</a>
+    </nav>
+    <div class="profile-account" id="profile-account-section">
+      <div class="form-group" id="profile-demo-switcher">
+        <label for="teacher-select" class="form-label">当前教师身份（演示快速切换）</label>
+        <select id="teacher-select" class="select">
+          <option value="teacher_lin">正在加载教师身份…</option>
+        </select>
+      </div>
+
+      <div id="profile-auth-session" class="profile-auth-session hidden">
+        <div class="profile-auth-user-row">
+          <div>
+            <strong id="profile-auth-user-name">—</strong>
+            <span id="profile-auth-user-id" class="muted-text"></span>
+            <span id="profile-auth-admin-badge" class="pill-tag hidden">管理员</span>
+          </div>
+          <button type="button" id="btn-auth-logout" class="btn btn-ghost btn-xs">退出登录</button>
+        </div>
+        <a id="profile-admin-link" class="btn btn-secondary btn-sm hidden" href="./admin">进入运营控制台 →</a>
+      </div>
+
+      <div class="teacher-metrics" data-account-content>
+        <span class="metric-pill" id="metric-credits">额度 --</span>
+        <span class="metric-pill" id="metric-pro">标准版</span>
+        <span class="metric-pill metric-pill--emerald" id="metric-earnings">分账 ¥0.00</span>
+      </div>
+
+      <details id="profile-auth-details" class="profile-auth-details">
+        <summary class="profile-auth-summary">登录或注册账号</summary>
+        <form id="profile-auth-form" class="form-stack profile-auth-form">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="auth-user-id" class="form-label">用户名（3 至 32 个字符）</label>
+              <input id="auth-user-id" type="text" class="input" placeholder="例如 teacher_li" minlength="3" maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9_\-]{2,31}" title="以字母或数字开头，可包含下划线和连字符" autocomplete="username" autocapitalize="none" spellcheck="false" required />
+            </div>
+            <div class="form-group hidden" id="auth-name-group">
+              <label for="auth-name" class="form-label">显示姓名（注册必填）</label>
+              <input id="auth-name" type="text" class="input" placeholder="如 李老师 / 平台运营" minlength="2" maxlength="40" autocomplete="name" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="auth-password" class="form-label">登录密码（至少 12 位）</label>
+            <input id="auth-password" type="password" class="input" placeholder="至少 12 个字符" minlength="12" maxlength="128" autocomplete="current-password" required />
+          </div>
+          <div class="studio-composer-actions">
+            <button type="button" id="btn-auth-mode-toggle" class="btn btn-ghost btn-sm">切换到注册新账号</button>
+            <button type="submit" id="btn-auth-submit" class="btn btn-primary btn-sm">登录账号</button>
+          </div>
+          <p id="profile-auth-status" class="card-desc" role="status">用同一账号登录手机和电脑，可以查看自己的课件和订单。</p>
+        </form>
+      </details>
+    </div>
+    <section class="profile-openai" id="profile-api-section" aria-labelledby="profile-openai-title" data-account-content>
+      <div class="profile-section-head">
+        <h3 id="profile-openai-title" class="card-title">OpenAI API</h3>
+        <span id="profile-openai-badge" class="pill-tag hidden">使用中</span>
+      </div>
+      <form id="profile-openai-form" class="form-stack">
+        <div class="form-group">
+          <label for="profile-openai-key" class="form-label">API Key</label>
+          <input id="profile-openai-key" type="password" class="input" placeholder="sk-…" maxlength="512" autocomplete="off" required />
+          <div class="muted-text">配置 GPT-6.2 Sol。Key 仅在当前页面有效，刷新后清除。</div>
+        </div>
+        <div class="studio-composer-actions">
+          <button type="button" id="btn-disconnect-openai" class="btn btn-ghost" disabled>清除 Key</button>
+          <button type="submit" id="btn-verify-openai" class="btn btn-primary">验证并启用</button>
+        </div>
+        <p id="profile-openai-status" class="card-desc" role="status">未配置时可以使用本地试用。</p>
+      </form>
+    </section>
+    <section class="profile-agent-api" aria-labelledby="profile-agent-title" data-account-content>
+      <div class="profile-section-head">
+        <h3 id="profile-agent-title" class="card-title">其他 Agent / 兼容大模型 API（DeepSeek 等）</h3>
+        <span id="profile-agent-badge" class="pill-tag hidden">使用中</span>
+      </div>
+      <form id="profile-agent-form" class="form-stack">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="profile-agent-provider" class="form-label">服务商 / Agent 预设</label>
+            <select id="profile-agent-provider" class="select">
+              <option value="deepseek">DeepSeek（官方 API）</option>
+              <option value="qwen">通义千问 Qwen（阿里云百炼）</option>
+              <option value="moonshot">Kimi / Moonshot AI</option>
+              <option value="zhipu">智谱 GLM（BigModel）</option>
+              <option value="siliconflow">硅基流动 SiliconFlow</option>
+              <option value="ollama">本地 Ollama Agent</option>
+              <option value="custom">自定义兼容 Agent 接口</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="profile-agent-model" class="form-label">模型名称 (Model)</label>
+            <input id="profile-agent-model" type="text" class="input" value="deepseek-chat" placeholder="如 deepseek-chat" maxlength="100" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="profile-agent-baseurl" class="form-label">接口地址 (Base URL)</label>
+          <input id="profile-agent-baseurl" type="url" class="input" value="https://api.deepseek.com/v1" placeholder="https://api.deepseek.com/v1" maxlength="300" required />
+        </div>
+        <div class="form-group">
+          <label for="profile-agent-key" class="form-label">API Key</label>
+          <input id="profile-agent-key" type="password" class="input" placeholder="sk-…（DeepSeek 或对应 Agent 平台密钥）" maxlength="300" autocomplete="off" required />
+          <div class="muted-text">支持 DeepSeek、千问、Kimi、GLM 及任意兼容 <code>/chat/completions</code> 的 Agent 接口。Key 仅在当前页面有效，刷新后清除。</div>
+        </div>
+        <div class="studio-composer-actions">
+          <button type="button" id="btn-disconnect-agent" class="btn btn-ghost" disabled>清除配置</button>
+          <button type="submit" id="btn-verify-agent" class="btn btn-primary">验证并启用</button>
+        </div>
+        <p id="profile-agent-status" class="card-desc" role="status">未启用第三方 Agent 接口。</p>
+      </form>
+    </section>
+    <section class="profile-recharge" id="profile-recharge-section" aria-labelledby="recharge-title" data-account-content>
+      <h3 id="recharge-title" class="card-title">充值与会员</h3>
+      <div id="profile-return-banner" class="inline-alert hidden" role="status"></div>
+      <div id="profile-checkout-error" class="inline-alert inline-alert--error hidden" role="alert"></div>
+      <div id="quota-packs-grid" class="cards-grid-2">
+        <div class="state-box state-loading">正在加载充值选项…</div>
+      </div>
+    </section>
+  </dialog>
+
+  <!-- ==================== MODAL: PUBLISH LISTING ==================== -->
+  <div id="publish-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="publish-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="publish-modal-title" class="modal-title">上架课件到探索空间</h3>
+        <button type="button" class="btn-icon" data-close-modal="publish-modal" aria-label="关闭">✕</button>
+      </div>
+      <form id="publish-listing-form" class="form-stack">
+        <div id="publish-modal-error" class="inline-alert inline-alert--error hidden"></div>
+        <div class="form-group">
+          <label class="form-label" for="publish-title">商品展示标题</label>
+          <input id="publish-title" type="text" class="input" required maxlength="80" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="publish-summary">商品简介</label>
+          <textarea id="publish-summary" rows="2" class="textarea" required maxlength="240"></textarea>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="publish-price-yuan">售价（人民币元，如 9.90）</label>
+            <input id="publish-price-yuan" type="text" class="input" required pattern="^\d+(\.\d{1,2})?$" value="9.90" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">分账比例说明</label>
+            <div class="static-field">创作者 90% / 平台 10%</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="publish-modal">取消</button>
+          <button type="submit" id="btn-confirm-publish" class="btn btn-primary">确认定价上架</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: DECK PREVIEW (FROM MARKET) ==================== -->
+  <div id="preview-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="preview-modal-title">
+    <div class="modal-card modal-card--xl">
+      <div class="modal-header">
+        <h3 id="preview-modal-title" class="modal-title">课件 16:9 试看预览</h3>
+        <button type="button" class="btn-icon" data-close-modal="preview-modal" aria-label="关闭">✕</button>
+      </div>
+      <div class="stage-frame-wrap stage-frame-wrap--modal">
+        <iframe id="modal-preview-iframe" class="stage-iframe" title="课件试看" sandbox="allow-scripts allow-same-origin"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div id="mascot-root" class="mascot-root">
+    <div id="mascot-bubble" class="mascot-bubble is-hidden" role="status"></div>
+    <div id="mascot-stage" class="mascot-stage">
+      <button type="button" id="mascot-help-btn" class="mascot-character-btn" aria-label="查看齐马娘的提示">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="/zima-standing.webp" />
+          <img src="./zima-idle.webp" alt="" width="152" height="240" />
+        </picture>
+      </button>
+      <button type="button" id="mascot-collapse-btn" class="mascot-collapse-btn" aria-label="收起齐马娘" aria-controls="mascot-stage">−</button>
+    </div>
+    <button type="button" id="mascot-expand-btn" class="mascot-pill-btn" aria-controls="mascot-stage" hidden>唤醒齐马娘</button>
+  </div>
+
+  <script defer src="./desktop-session.js?v=1338"></script>
+  <script defer src="./site-share.js?v=1338"></script>
+  <script defer src="./intro.js?v=1338" onerror="document.documentElement.classList.remove('intro-pending')"></script>
+  <script defer src="./nav-indicator.js?v=1338"></script>
+  <script defer src="./mascot.js?v=1338"></script>
+  <script defer src="./app.js?v=1338"></script>
+  <script defer src="./profile-back.js?v=1338"></script>
+  <script type="module">
+    import { startClayWorld } from "/clay-world.js";
+    const clayCanvas = document.getElementById("clay-world");
+    // 背景已改为 Blender 渲染图（clay-scene-final.png），实时 three.js 城市暂停启用
+    // if (clayCanvas) startClayWorld(clayCanvas);
+  </script>
+  <script type="module" src="./home.js?v=1338"></script>
+</body>
+</html>
